@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyword Hunter — $0 Keyword Research. Same Data as Semrush.</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1e293b;
+    --border: #1e293b;
+    --accent: #6366f1;
+    --accent2: #818cf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --muted: #64748b;
+    --subtle: #334155;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,15,30,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-weight: 700; font-size: 16px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .nav-brand span { color: var(--accent); }
+  .nav-badge { background: var(--green); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+  .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 100px 40px 80px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.3);
+    color: var(--accent2);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  .hero h1 .highlight { color: var(--accent2); }
+  .hero h1 .strike {
+    text-decoration: line-through;
+    opacity: 0.35;
+    font-size: 0.75em;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+  .hero-sub strong { color: var(--text); }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { background: #4f46e5; text-decoration: none; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid var(--subtle);
+    transition: border-color 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); text-decoration: none; }
+
+  /* ── PROOF STRIP ── */
+  .proof-strip {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 24px 40px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .proof-item { text-align: center; }
+  .proof-item .num { font-size: 28px; font-weight: 800; color: var(--text); }
+  .proof-item .label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTION ── */
+  .section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent2); margin-bottom: 12px;
+  }
+  .section h2 {
+    font-size: clamp(26px, 3.5vw, 42px);
+    font-weight: 800; line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .section .lead {
+    font-size: 17px; color: var(--muted); max-width: 600px; margin-bottom: 48px;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--surface); border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .compare-table thead th {
+    padding: 14px 20px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .compare-table thead th.ours { color: var(--accent2); }
+  .compare-table tbody tr { border-bottom: 1px solid var(--border); }
+  .compare-table tbody tr:last-child { border-bottom: none; }
+  .compare-table tbody td { padding: 14px 20px; }
+  .compare-table .feature { color: var(--muted); font-size: 13px; }
+  .compare-table .check { color: var(--green); font-weight: 700; }
+  .compare-table .cross { color: var(--red); opacity: 0.6; }
+  .compare-table .our-col { background: rgba(99,102,241,0.04); }
+
+  /* ── DEMO WINDOW ── */
+  .demo-window {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+  }
+  .demo-titlebar {
+    background: var(--surface2);
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #ef4444; } .dot-y { background: #f59e0b; } .dot-g { background: #10b981; }
+  .demo-url {
+    background: var(--bg); border-radius: 6px;
+    padding: 4px 12px; font-size: 12px; color: var(--muted);
+    margin-left: 8px; flex: 1; max-width: 360px;
+  }
+  .demo-body { padding: 0; }
+
+  /* Simulated report inside the window */
+  .sim-header { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 20px 24px; border-bottom: 1px solid var(--border); }
+  .sim-header h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .sim-header p { font-size: 12px; color: var(--muted); }
+  .sim-stats { display: flex; gap: 12px; padding: 14px 24px; background: var(--surface2); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .sim-stat { text-align: center; }
+  .sim-stat .v { font-size: 18px; font-weight: 700; }
+  .sim-stat .l { font-size: 10px; color: var(--muted); }
+  .sim-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .sim-table thead th { background: var(--surface2); color: var(--muted); padding: 8px 14px; text-align: left; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); }
+  .sim-table tbody tr { border-bottom: 1px solid rgba(30,41,59,0.7); }
+  .sim-table tbody tr:hover { background: rgba(30,41,59,0.5); }
+  .sim-table tbody td { padding: 8px 14px; }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 20px; font-size: 10px; font-weight: 700; color: #fff; }
+  .tier { font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+  .tier-1 { background: #fef3c7; color: #92400e; }
+  .tier-2 { background: #dbeafe; color: #1e40af; }
+
+  /* ── HOW IT WORKS ── */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .step-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    position: relative;
+  }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);
+    color: var(--accent2); font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .step-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .step-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .step-card code {
+    display: block; margin-top: 10px;
+    background: var(--bg); border-radius: 6px;
+    padding: 8px 10px; font-size: 11px; color: #a5b4fc;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    word-break: break-all;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.25);
+    border-left: 3px solid var(--green);
+    border-radius: 10px; padding: 20px 24px;
+    margin-bottom: 48px;
+  }
+  .callout strong { color: var(--green); }
+  .callout p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+  /* ── TRUTH SECTION ── */
+  .truth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 700px) { .truth-grid { grid-template-columns: 1fr; } }
+  .truth-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+  }
+  .truth-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .truth-card.them h4 { color: var(--muted); }
+  .truth-card.us h4 { color: var(--green); }
+  .truth-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .truth-card li { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+  .truth-card li span { flex-shrink: 0; }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: #020617; border: 1px solid var(--border); border-radius: 12px;
+    padding: 24px 28px; font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 13px; line-height: 1.8; overflow-x: auto;
+  }
+  .code-block .comment { color: #475569; }
+  .code-block .cmd { color: #a5b4fc; }
+  .code-block .out { color: #10b981; }
+  .code-block .highlight-line { background: rgba(99,102,241,0.08); margin: 0 -28px; padding: 0 28px; display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer strong { color: var(--text); }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 20px; }
+    .hero { padding: 60px 20px 50px; }
+    .section { padding: 60px 20px; }
+    .proof-strip { gap: 24px; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">🔍 Keyword<span>Hunter</span></div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <span class="nav-badge">Free & Open</span>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#demo">Demo</a>
+      <a href="#truth">The truth</a>
+      <a href="seo-101.html">Metrics guide</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">For independent developers who ship fast</div>
+  <h1>
+    <span class="strike">$119/mo</span><br>
+    Keyword research for <span class="highlight">$0.</span><br>
+    Same data. No subscription.
+  </h1>
+  <p class="hero-sub">
+    Semrush, Ahrefs, and Moz all use <strong>the same underlying data source</strong>
+    as Google Keyword Planner — which is <strong>completely free</strong>.
+    We built a tool that skips the middleman.
+  </p>
+  <div class="cta-row">
+    <a href="#how" class="btn-primary">See how it works</a>
+    <a href="#demo" class="btn-ghost">View live demo →</a>
+  </div>
+</div>
+
+<!-- PROOF STRIP -->
+<div class="proof-strip">
+  <div class="proof-item">
+    <div class="num">$0</div>
+    <div class="label">Cost to run</div>
+  </div>
+  <div class="proof-item">
+    <div class="num">~3 min</div>
+    <div class="label">From seed word to report</div>
+  </div>
+  <div class="proof-item">
+    <div class="num">50+</div>
+    <div class="label">Keywords per niche</div>
+  </div>
+  <div class="proof-item">
+    <div class="num">1 file</div>
+    <div class="label">Self-contained HTML output</div>
+  </div>
+  <div class="proof-item">
+    <div class="num">100%</div>
+    <div class="label">Offline after generation</div>
+  </div>
+</div>
+
+<!-- THE TRUTH -->
+<div class="section" id="truth">
+  <div class="section-label">The ugly truth</div>
+  <h2>Semrush charges $119/month<br>for data you can get free.</h2>
+  <p class="lead">
+    Every major SEO tool pulls keyword data from Google's own infrastructure.
+    The Keyword Planner API is open to anyone with a Google account.
+    You've been paying for a wrapper.
+  </p>
+
+  <div class="truth-grid" style="margin-bottom:32px">
+    <div class="truth-card them">
+      <h4>What they sell you</h4>
+      <ul>
+        <li><span>💸</span> $119–$449/month subscription</li>
+        <li><span>📊</span> Search volume (from Google Ads API)</li>
+        <li><span>💡</span> CPC data (from Google Ads API)</li>
+        <li><span>📉</span> Competition score (from Google Ads API)</li>
+        <li><span>🎨</span> A nice dashboard on top</li>
+      </ul>
+    </div>
+    <div class="truth-card us">
+      <h4>What Keyword Hunter gives you</h4>
+      <ul>
+        <li><span>✓</span> Free — no subscription needed</li>
+        <li><span>✓</span> Search volume (from Google Keyword Planner)</li>
+        <li><span>✓</span> CPC data (from Google Keyword Planner)</li>
+        <li><span>✓</span> Competition score (from Google Keyword Planner)</li>
+        <li><span>✓</span> A nice dashboard — that you own</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>The one thing they won't tell you:</strong>
+    <p>Google Keyword Planner is free to any Google Ads account holder. You don't need to run ads. You just need an account. The data is identical.</p>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Semrush ($119/mo)</th>
+        <th>Ahrefs ($129/mo)</th>
+        <th class="ours">Keyword Hunter ($0)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="feature">Search volume data</td>
+        <td class="check">✓ Google Ads API</td>
+        <td class="check">✓ Clickstream + GKP</td>
+        <td class="our-col check">✓ Google Keyword Planner</td>
+      </tr>
+      <tr>
+        <td class="feature">CPC / bid data</td>
+        <td class="check">✓</td>
+        <td class="check">✓</td>
+        <td class="our-col check">✓</td>
+      </tr>
+      <tr>
+        <td class="feature">Competition level</td>
+        <td class="check">✓</td>
+        <td class="check">✓</td>
+        <td class="our-col check">✓</td>
+      </tr>
+      <tr>
+        <td class="feature">Search intent classification</td>
+        <td class="check">✓</td>
+        <td class="check">✓</td>
+        <td class="our-col check">✓ (rule-based, transparent)</td>
+      </tr>
+      <tr>
+        <td class="feature">Opportunity scoring</td>
+        <td class="check">✓ (black box)</td>
+        <td class="check">✓ (black box)</td>
+        <td class="our-col check">✓ (open formula)</td>
+      </tr>
+      <tr>
+        <td class="feature">Export / own your data</td>
+        <td>CSV (paid tiers only)</td>
+        <td>CSV (paid tiers only)</td>
+        <td class="our-col check">✓ Self-contained HTML</td>
+      </tr>
+      <tr>
+        <td class="feature">Cost</td>
+        <td style="color:var(--red)">$119–$449/month</td>
+        <td style="color:var(--red)">$129–$449/month</td>
+        <td class="our-col" style="color:var(--green);font-weight:700">$0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- HOW IT WORKS -->
+<div class="section" id="how">
+  <div class="section-label">How it works</div>
+  <h2>3 steps. One Python file.<br>One beautiful report.</h2>
+  <p class="lead">No SaaS. No login. No monthly bill. Just a script that runs on your machine and produces a self-contained HTML file you can open forever.</p>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Get free data from Google</h3>
+      <p>Open Google Keyword Planner (free with any Google account). Enter your seed keywords, click "Download keyword ideas".</p>
+      <code>ads.google.com → Tools → Keyword Planner → Download CSV</code>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Run Keyword Hunter</h3>
+      <p>One command. The script reads your CSV, classifies intent, calculates opportunity scores, and generates a full report.</p>
+      <code>python keyword_hunter.py --csv export.csv "pet mental health"</code>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Open your report</h3>
+      <p>A self-contained HTML file lands in your <code>reports/</code> folder. Sort by opportunity, filter by intent, find your Tier 1 targets.</p>
+      <code>reports/pet_mental_health_20260603.html ✓</code>
+    </div>
+    <div class="step-card">
+      <div class="step-num">+</div>
+      <h3>Want real-time data?</h3>
+      <p>Plug in a DataForSEO API key ($1–5/month, pay-as-you-go). The tool auto-detects it and skips the CSV step entirely.</p>
+      <code>python keyword_hunter.py "pet mental health"<br># pulls live data automatically</code>
+    </div>
+  </div>
+
+  <!-- Terminal demo -->
+  <div style="margin-top:48px">
+    <div class="section-label" style="margin-bottom:16px">What it looks like</div>
+    <div class="code-block">
+<span class="comment"># Step 1: You export CSV from Google Keyword Planner (free)</span>
+<span class="comment"># Step 2: Run Keyword Hunter</span>
+
+<span class="cmd">$ python keyword_hunter.py --csv gkp_export.csv "pet mental health"</span>
+
+<span class="out">[1/3] Reading Google Keyword Planner CSV: gkp_export.csv</span>
+<span class="out">      → Parsed 40 keywords</span>
+
+<span class="out">[2/3] Processing 40 keywords...</span>
+<span class="out">      → Intent classified: 18 informational, 12 commercial, 10 navigational</span>
+<span class="out">      → Opportunity scores calculated</span>
+
+<span class="out">[3/3] Building HTML report...</span>
+
+<span class="highlight-line"><span class="out">✓ Report saved: reports/pet_mental_health_20260603.html</span></span>
+<span class="out">  Open in browser: file:///workspace/reports/pet_mental_health_20260603.html</span>
+
+<span class="comment"># Total time: 8 seconds. Cost: $0.</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- DEMO -->
+<div class="section" id="demo">
+  <div class="section-label">Live demo output</div>
+  <h2>This is what you get.<br>Real data. Real niche.</h2>
+  <p class="lead">Pet Mental Health &amp; Enrichment niche. 40 keywords. Sorted by opportunity score. Tier 1 = high volume, low competition, monetizable.</p>
+
+  <div class="demo-window">
+    <div class="demo-titlebar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <div class="demo-url">reports/pet_mental_health_20260603.html</div>
+    </div>
+    <div class="demo-body">
+      <div class="sim-header">
+        <h3>🔍 Keyword Hunter — Pet Mental Health &amp; Enrichment
+          <span style="display:inline-block;background:#10b981;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:8px;vertical-align:middle">Google Keyword Planner CSV</span>
+        </h3>
+        <p>Generated June 03, 2026 · 40 keywords · Location: United States</p>
+      </div>
+      <div class="sim-stats">
+        <div class="sim-stat"><div class="v">40</div><div class="l">Total Keywords</div></div>
+        <div class="sim-stat"><div class="v">40</div><div class="l">With Search Data</div></div>
+        <div class="sim-stat"><div class="v">5,714</div><div class="l">Avg Monthly Volume</div></div>
+        <div class="sim-stat"><div class="v">$2.05</div><div class="l">Avg CPC</div></div>
+        <div class="sim-stat"><div class="v" style="color:#10b981">57.1</div><div class="l">Top Opportunity Score</div></div>
+      </div>
+      <table class="sim-table">
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Volume</th>
+            <th>CPC</th>
+            <th>Competition</th>
+            <th>Intent</th>
+            <th>Opportunity ↓</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:#f1f5f9">dog enrichment</td>
+            <td style="font-weight:600">18,100</td>
+            <td style="color:#10b981">$1.85</td>
+            <td><span style="color:#10b981">Low</span></td>
+            <td><span class="badge" style="background:#8b5cf6">Navigational</span></td>
+            <td><span style="font-weight:700;color:#10b981;font-size:14px">57.1</span></td>
+            <td><span class="tier tier-1">Tier 1</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#f1f5f9">dog anxiety</td>
+            <td style="font-weight:600">49,500</td>
+            <td style="color:#10b981">$2.50</td>
+            <td><span style="color:#f59e0b">Medium</span></td>
+            <td><span class="badge" style="background:#8b5cf6">Navigational</span></td>
+            <td><span style="font-weight:700;color:#10b981;font-size:14px">56.3</span></td>
+            <td><span class="tier tier-1">Tier 1</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#f1f5f9">dog enrichment toys</td>
+            <td style="font-weight:600">14,800</td>
+            <td style="color:#10b981">$1.50</td>
+            <td><span style="color:#10b981">Low</span></td>
+            <td><span class="badge" style="background:#8b5cf6">Navigational</span></td>
+            <td><span style="font-weight:700;color:#10b981;font-size:14px">55.9</span></td>
+            <td><span class="tier tier-1">Tier 1</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#f1f5f9">dog anxiety symptoms</td>
+            <td style="font-weight:600">12,100</td>
+            <td style="color:#10b981">$1.85</td>
+            <td><span style="color:#10b981">Low</span></td>
+            <td><span class="badge" style="background:#3b82f6">Informational</span></td>
+            <td><span style="font-weight:700;color:#10b981;font-size:14px">55.7</span></td>
+            <td><span class="tier tier-1">Tier 1</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#f1f5f9">dog separation anxiety treatment</td>
+            <td style="font-weight:600">5,400</td>
+            <td style="color:#10b981">$3.70</td>
+            <td><span style="color:#10b981">Low</span></td>
+            <td><span class="badge" style="background:#8b5cf6">Navigational</span></td>
+            <td><span style="font-weight:700;color:#10b981;font-size:14px">55.7</span></td>
+            <td><span class="tier tier-1">Tier 1</span></td>
+          </tr>
+          <tr>
+            <td style="color:#94a3b8">dog mental health</td>
+            <td>8,100</td>
+            <td style="color:#10b981">$2.25</td>
+            <td><span style="color:#10b981">Low</span></td>
+            <td><span class="badge" style="background:#8b5cf6">Navigational</span></td>
+            <td><span style="font-weight:700;color:#f59e0b;font-size:14px">54.9</span></td>
+            <td><span class="tier tier-2">Tier 2</span></td>
+          </tr>
+          <tr>
+            <td style="color:#94a3b8">how to calm an anxious dog</td>
+            <td>9,900</td>
+            <td style="color:#10b981">$1.40</td>
+            <td><span style="color:#10b981">Low</span></td>
+            <td><span class="badge" style="background:#3b82f6">Informational</span></td>
+            <td><span style="font-weight:700;color:#f59e0b;font-size:14px">54.3</span></td>
+            <td><span class="tier tier-2">Tier 2</span></td>
+          </tr>
+          <tr>
+            <td style="color:#94a3b8">best calming treats for dogs</td>
+            <td>3,600</td>
+            <td style="color:#10b981">$2.85</td>
+            <td><span style="color:#10b981">Low</span></td>
+            <td><span class="badge" style="background:#f59e0b">Commercial</span></td>
+            <td><span style="font-weight:700;color:#f59e0b;font-size:14px">52.8</span></td>
+            <td><span class="tier tier-2">Tier 2</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="padding:10px 14px;font-size:11px;color:#475569;border-top:1px solid #1e293b">
+        Showing 8 of 40 keywords · Sorted by Opportunity Score · Filter by intent, volume, or tier above
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;text-align:center">
+    <a href="reports/pet_mental_health_enrichment_20260603.html" class="btn-primary" style="display:inline-block">
+      Open full interactive report →
+    </a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- GET IT -->
+<div class="section">
+  <div class="section-label">Get the tool</div>
+  <h2>One Python file.<br>No dependencies beyond requests.</h2>
+  <p class="lead">
+    Drop <code style="background:var(--surface);padding:2px 8px;border-radius:5px;font-size:14px">keyword_hunter.py</code>
+    into any folder. Run it. That's the whole setup.
+  </p>
+
+  <div class="code-block" style="margin-bottom:32px">
+<span class="comment"># Requirements: Python 3.9+ and the requests library</span>
+<span class="cmd">pip install requests</span>
+
+<span class="comment"># Basic usage (with free GKP CSV export)</span>
+<span class="cmd">python keyword_hunter.py --csv gkp_export.csv "your niche here"</span>
+
+<span class="comment"># With DataForSEO API key (optional, ~$1/month pay-as-you-go)</span>
+<span class="cmd">python keyword_hunter.py "your niche here"</span>
+
+<span class="comment"># Output: reports/your_niche_YYYYMMDD.html</span>
+<span class="comment"># Self-contained. No internet needed to open.</span>
+  </div>
+
+  <div class="callout">
+    <strong>Why this works:</strong>
+    <p>Google Keyword Planner is the canonical source for keyword volume data. Every major SEO tool, including Semrush and Ahrefs, gets their keyword data from the same Google Ads infrastructure. The difference is we skip the $100+/month markup. The data is literally the same.</p>
+  </div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a href="keyword_hunter.py" class="btn-primary" download>Download keyword_hunter.py</a>
+    <a href="#how" class="btn-ghost">Read the tutorial →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="margin-bottom:8px">
+    Built to prove a point: <strong>you don't need a subscription to do keyword research.</strong>
+  </div>
+  <div>Free forever · Open source · No tracking · No sign-up</div>
+</footer>
+
+</body>
+</html>

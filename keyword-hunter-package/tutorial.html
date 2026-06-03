@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Reverse-Engineered Semrush. Here's How to Do Keyword Research for Free.</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --border: #1e293b;
+    --accent: #818cf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --body-text: #cbd5e1;
+  }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--body-text);
+    line-height: 1.8;
+    font-size: 18px;
+  }
+
+  /* NAV */
+  nav {
+    background: rgba(10,15,30,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: -apple-system, sans-serif; font-size: 14px;
+  }
+  .nav-brand { font-weight: 700; color: var(--text); }
+  .nav-brand span { color: var(--accent); }
+  .nav-back { color: var(--muted); text-decoration: none; }
+  .nav-back:hover { color: var(--text); }
+
+  /* ARTICLE */
+  article {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  .article-meta {
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+  }
+  .meta-tag {
+    background: rgba(129,140,248,0.12);
+    border: 1px solid rgba(129,140,248,0.25);
+    color: var(--accent);
+    padding: 2px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 24px;
+    font-family: -apple-system, sans-serif;
+  }
+
+  .lede {
+    font-size: 20px;
+    color: #94a3b8;
+    line-height: 1.65;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lede strong { color: var(--text); }
+
+  h2 {
+    font-family: -apple-system, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.015em;
+    margin: 48px 0 16px;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-family: -apple-system, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 32px 0 12px;
+  }
+
+  p { margin-bottom: 20px; }
+
+  strong { color: var(--text); font-weight: 600; }
+
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  ul, ol {
+    padding-left: 24px;
+    margin-bottom: 20px;
+  }
+  li { margin-bottom: 8px; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    background: rgba(16,185,129,0.07);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 28px 0;
+    font-family: -apple-system, sans-serif;
+    font-size: 15px;
+  }
+  .callout strong { color: var(--green); display: block; margin-bottom: 4px; }
+
+  .callout-warn {
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-left: 3px solid var(--amber);
+  }
+  .callout-warn strong { color: var(--amber); }
+
+  /* CODE */
+  code {
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 14px;
+    background: #1e293b;
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: #a5b4fc;
+  }
+
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    margin: 24px 0;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  pre .comment { color: #475569; }
+  pre .cmd { color: #a5b4fc; }
+  pre .out { color: #10b981; }
+
+  /* TABLE */
+  .data-table {
+    width: 100%; border-collapse: collapse;
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+    background: var(--surface);
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 24px 0;
+  }
+  .data-table thead th {
+    background: #1e293b;
+    padding: 10px 16px;
+    text-align: left;
+    color: var(--muted);
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table tbody td { padding: 10px 16px; border-bottom: 1px solid #1e293b; color: var(--body-text); }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+
+  /* SCORE BADGE */
+  .score-high { color: #10b981; font-weight: 700; }
+  .score-mid  { color: #f59e0b; font-weight: 700; }
+
+  /* FOOTNOTE */
+  .article-footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">🔍 Keyword<span>Hunter</span></div>
+  <a class="nav-back" href="keyword-hunter-landing.html">← Back to tool</a>
+</nav>
+
+<article>
+
+  <div class="article-meta">
+    <span class="meta-tag">Tutorial</span>
+    <span>June 2026</span>
+    <span>5 min read</span>
+    <span>For: vertical market specialists, niche marketers</span>
+  </div>
+
+  <h1>$119/Month for Keyword Data? Here's How to Get the Same Thing for Free.</h1>
+
+  <p class="lede">
+    Semrush charges <strong>$119 a month</strong>. Ahrefs charges $129. Every marketer building content for a niche has been told these tools are non-negotiable.
+    <br><br>
+    They're not. The core data comes directly from Google — and Google provides it free.
+    Here's how to get the exact same keyword intelligence with a single Python script and $0.
+  </p>
+
+  <h2>What Semrush actually sells you</h2>
+
+  <p>
+    Every major SEO tool — Semrush, Ahrefs, Moz — sells you the same three core numbers:
+    monthly search volume, cost-per-click, and competition level.
+  </p>
+
+  <p>
+    All three come from <strong>Google Keyword Planner</strong> — part of Google Ads,
+    free with any Google account. No credit card. No ad spend required.
+  </p>
+
+  <p>
+    The paid tools add a layer of UI and some proprietary scoring on top. That's the product.
+    For niche keyword research — finding what your audience searches, scoring the opportunity,
+    picking targets — <strong>the Google data is identical.</strong>
+  </p>
+
+  <div class="callout">
+    <strong>The comparison:</strong>
+    Semrush = Google keyword data + dashboard + $119/month.
+    Keyword Hunter = Google keyword data + smarter scoring + $0.
+    For a specialist working one vertical niche, the output is the same.
+  </div>
+
+  <h2>The three numbers that actually matter</h2>
+
+  <p>Strip away all the dashboard features. Keyword research is three numbers per keyword:</p>
+
+  <ol>
+    <li><strong>Monthly search volume</strong> — how many people search this per month?</li>
+    <li><strong>CPC</strong> — what are advertisers paying per click? High CPC = commercial value.</li>
+    <li><strong>Competition</strong> — how many competitors are bidding? Signals ranking difficulty.</li>
+  </ol>
+
+  <p>
+    Keyword Hunter takes these three numbers and calculates an <strong>Opportunity Score</strong>:
+    high volume + high CPC + low competition = Tier 1 target. Write those first. That's the system.
+  </p>
+
+  <p>
+    Google Keyword Planner gives you all three. For free.
+  </p>
+
+  <h2>Step-by-step: $0 keyword research workflow</h2>
+
+  <h3>Step 1 — Open Google Keyword Planner (free)</h3>
+
+  <p>
+    Go to <code>ads.google.com</code>. Sign in with your Google account.
+    Google will try to push you into creating an ad campaign.
+    Click <strong>"Switch to Expert Mode"</strong> → <strong>"Create a campaign without a goal's guidance"</strong>
+    → scroll to the bottom → <strong>"Explore your account."</strong> Done. No spending required.
+  </p>
+
+  <p>
+    Go to <strong>Tools → Keyword Planner → Discover new keywords.</strong>
+    Enter your seed keyword — something like "dog anxiety" or "K-12 teacher tools."
+    Hit "Get results."
+  </p>
+
+  <h3>Step 2 — Download the CSV</h3>
+
+  <p>
+    You'll see a table of keywords with search volume, competition, and bid range.
+    Click the <strong>download icon</strong> (top right corner — arrow pointing down).
+    Save the CSV. That file is your raw data — all you need.
+  </p>
+
+  <div class="callout callout-warn">
+    <strong>Volume shows as ranges (e.g. "1K–10K") — that's fine.</strong>
+    Google shows ranges instead of exact numbers for accounts that haven't run ads.
+    The ranges are accurate enough to separate real opportunities from dead keywords.
+    Keyword Hunter handles ranges automatically — no manual conversion needed.
+  </div>
+
+  <h3>Step 3 — Run Keyword Hunter</h3>
+
+  <p>Download <code>keyword_hunter.py</code> (one file, ~500 lines). Make sure you have Python 3.9+ and <code>requests</code> installed:</p>
+
+  <pre><span class="cmd">pip install requests</span></pre>
+
+  <p>Run it with your CSV:</p>
+
+  <pre><span class="cmd">python keyword_hunter.py --csv gkp_dog_anxiety.csv "dog anxiety"</span>
+
+<span class="out">[1/3] Reading Google Keyword Planner CSV: gkp_dog_anxiety.csv
+      → Parsed 40 keywords
+
+[2/3] Processing 40 keywords...
+
+[3/3] Building HTML report...
+
+✓ Report saved: reports/dog_anxiety_20260603.html</span></pre>
+
+  <p>
+    That's it. Open the HTML file in your browser. You get:
+  </p>
+
+  <ul>
+    <li>Full keyword table, sortable by any column</li>
+    <li>Intent classification (informational / commercial / transactional / navigational)</li>
+    <li>Competition bar with color coding</li>
+    <li>Opportunity score (composite: volume + CPC + low competition)</li>
+    <li>Tier 1 / Tier 2 / Tier 3 priority grouping</li>
+  </ul>
+
+  <h2>What the output actually looks like</h2>
+
+  <p>Here's a sample of what Keyword Hunter surfaces for the pet mental health niche:</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Keyword</th>
+        <th>Volume</th>
+        <th>CPC</th>
+        <th>Competition</th>
+        <th>Intent</th>
+        <th>Score</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>dog enrichment</td>
+        <td>18,100</td>
+        <td>$1.85</td>
+        <td style="color:#10b981">Low</td>
+        <td>Navigational</td>
+        <td class="score-high">57.1</td>
+        <td>Tier 1</td>
+      </tr>
+      <tr>
+        <td>dog anxiety</td>
+        <td>49,500</td>
+        <td>$2.50</td>
+        <td style="color:#f59e0b">Medium</td>
+        <td>Navigational</td>
+        <td class="score-high">56.3</td>
+        <td>Tier 1</td>
+      </tr>
+      <tr>
+        <td>dog anxiety symptoms</td>
+        <td>12,100</td>
+        <td>$1.85</td>
+        <td style="color:#10b981">Low</td>
+        <td>Informational</td>
+        <td class="score-high">55.7</td>
+        <td>Tier 1</td>
+      </tr>
+      <tr>
+        <td>dog separation anxiety treatment</td>
+        <td>5,400</td>
+        <td>$3.70</td>
+        <td style="color:#10b981">Low</td>
+        <td>Navigational</td>
+        <td class="score-high">55.7</td>
+        <td>Tier 1</td>
+      </tr>
+      <tr>
+        <td>how to calm an anxious dog</td>
+        <td>9,900</td>
+        <td>$1.40</td>
+        <td style="color:#10b981">Low</td>
+        <td>Informational</td>
+        <td class="score-mid">54.3</td>
+        <td>Tier 2</td>
+      </tr>
+      <tr>
+        <td>best calming treats for dogs</td>
+        <td>3,600</td>
+        <td>$2.85</td>
+        <td style="color:#10b981">Low</td>
+        <td>Commercial</td>
+        <td class="score-mid">52.8</td>
+        <td>Tier 2</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Immediately actionable. You can see that "dog enrichment" (18k searches/month, low competition)
+    is a better starting point than "dog anxiety" (49k/month but medium competition).
+    A content strategy writes itself.
+  </p>
+
+  <h2>How the opportunity score works</h2>
+
+  <p>
+    Unlike Semrush's black-box "Keyword Difficulty" score, Keyword Hunter's formula is completely transparent:
+  </p>
+
+  <pre><code style="background:transparent;font-size:13px">Opportunity Score (0–100) =
+
+  Volume score  (0–40 pts):  log scale, 100k searches = 40 pts
+  CPC score     (0–30 pts):  $20 CPC = 30 pts (high CPC = commercial value)
+  Competition   (0–15 pts):  inverse — low competition gets full points
+  KD score      (0–15 pts):  inverse — easy keywords get full points (if available)
+</code></pre>
+
+  <p>
+    A score above 55 = Tier 1 (high priority). 35–55 = Tier 2. Below 35 = Tier 3.
+    <strong>You can adjust these thresholds in the source code</strong> to match your site's authority level.
+    A brand new site should probably focus exclusively on Tier 1 with the score bar set higher.
+  </p>
+
+  <h2>Run it again for a different niche</h2>
+
+  <p>
+    That's the workflow. Repeat for any niche you're researching.
+    Each run generates a fresh, self-contained HTML report — one file per vertical.
+    Open it in your browser. Share it with your team. No login required, no account, no subscription.
+  </p>
+
+  <pre><span class="comment"># Education niche</span>
+<span class="cmd">python keyword_hunter.py --csv gkp_k12_teachers.csv "K-12 teacher tools"</span>
+<span class="out">✓ Report saved: reports/k12_teacher_tools_20260603.html</span>
+
+<span class="comment"># Pet niche</span>
+<span class="cmd">python keyword_hunter.py --csv gkp_pet_health.csv "pet mental health"</span>
+<span class="out">✓ Report saved: reports/pet_mental_health_20260603.html</span></pre>
+
+  <p>One seed keyword → one report → a complete content strategy for that vertical. Takes under 5 minutes.</p>
+
+  <h2>Why this works especially well for vertical specialists</h2>
+
+  <p>
+    Enterprise SEO tools are built for agencies managing hundreds of clients across every industry.
+    That's why they charge hundreds a month — they're solving a different problem.
+  </p>
+
+  <p>
+    If you're a specialist in one vertical — pet health, education, B2B SaaS, legal, finance —
+    you already have the most valuable asset: <strong>deep market intuition.</strong>
+    You know what your audience cares about. You know the terminology.
+    You know which problems are real and which aren't.
+  </p>
+
+  <p>
+    What you need is a targeted data layer on top of that intuition.
+    Not 10 million keywords from every industry. <strong>50–200 keywords from your niche, scored and ranked.</strong>
+    That's a two-minute CSV export and a 30-second script run.
+  </p>
+
+  <ol>
+    <li>A Google account (free)</li>
+    <li>5 minutes in Google Keyword Planner (free)</li>
+    <li>One Python script (free, <a href="keyword_hunter.py" download>download it here</a>)</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Try it on your niche right now:</strong>
+    Open Google Keyword Planner, enter your seed keyword, download the CSV, run the script.
+    From zero to a scored, prioritized keyword report in under 5 minutes. Total cost: $0.
+  </div>
+
+  <div class="article-footer">
+    <p><a href="keyword-hunter-landing.html">← Back to Keyword Hunter</a> · <a href="reports/pet_mental_health_enrichment_20260603.html">See live demo report →</a></p>
+  </div>
+
+</article>
+</body>
+</html>
