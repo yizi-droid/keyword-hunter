@@ -2,7 +2,7 @@
 
 > Free keyword research tool. Same data as Semrush. $0/month.
 
-Semrush charges $119/month. Ahrefs charges $129. Both get their core keyword data from **Google Keyword Planner** — which is completely free.
+Semrush charges $199/month. Ahrefs charges $299. Both get their core keyword data from **Google Keyword Planner** — which is completely free.
 
 Keyword Hunter skips the middleman. You export from Google, run one script, get a full keyword report sorted by opportunity score.
 
@@ -45,7 +45,7 @@ For niche specialists — pet health, K-12 education, B2B SaaS, legal, finance �
 
 That's a 5-minute CSV export and a 30-second script run. Total cost: $0.
 
-> Semrush = Google keyword data + dashboard + $119/month
+> Semrush = Google keyword data + dashboard + $199/month
 > Keyword Hunter = Google keyword data + smarter scoring + $0
 
 ---
