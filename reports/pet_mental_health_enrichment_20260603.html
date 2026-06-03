@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyword Hunter — Pet Mental Health & Enrichment</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid #334155; padding: 32px 40px; }
+  .header h1 { font-size: 24px; font-weight: 700; color: #f8fafc; margin-bottom: 6px; }
+  .header p { font-size: 14px; color: #94a3b8; }
+  .source-badge { display: inline-block; background: #10b981; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-left: 10px; vertical-align: middle; }
+  .stats-row { display: flex; gap: 20px; padding: 24px 40px; background: #1e293b; border-bottom: 1px solid #334155; flex-wrap: wrap; }
+  .stat-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px 20px; min-width: 140px; }
+  .stat-card .val { font-size: 22px; font-weight: 700; color: #f8fafc; }
+  .stat-card .lbl { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+  .controls { padding: 16px 40px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .controls input { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px 14px; color: #e2e8f0; font-size: 13px; width: 260px; outline: none; }
+  .controls input:focus { border-color: #6366f1; }
+  .controls select { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px 14px; color: #e2e8f0; font-size: 13px; outline: none; cursor: pointer; }
+  .controls label { font-size: 12px; color: #94a3b8; }
+  .table-wrap { padding: 20px 40px 40px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { background: #1e293b; color: #94a3b8; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; padding: 10px 14px; text-align: left; cursor: pointer; user-select: none; white-space: nowrap; border-bottom: 2px solid #334155; position: sticky; top: 0; z-index: 10; }
+  thead th:hover { color: #e2e8f0; }
+  thead th .sort-icon { margin-left: 4px; opacity: 0.4; }
+  thead th.sorted .sort-icon { opacity: 1; color: #6366f1; }
+  tbody tr { border-bottom: 1px solid #1e293b; transition: background 0.1s; }
+  tbody tr:hover { background: #1e293b; }
+  tbody td { padding: 10px 14px; vertical-align: middle; }
+  .kw-cell { font-weight: 500; color: #f1f5f9; max-width: 300px; word-break: break-word; }
+  .vol { font-weight: 600; color: #f8fafc; }
+  .cpc { color: #10b981; font-weight: 500; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; color: #fff; }
+  .comp-bar { display: flex; align-items: center; gap: 8px; }
+  .comp-track { width: 60px; height: 6px; background: #1e293b; border-radius: 3px; overflow: hidden; }
+  .comp-fill { height: 100%; border-radius: 3px; }
+  .score { font-weight: 700; font-size: 14px; }
+  .spark { font-family: monospace; font-size: 13px; letter-spacing: -1px; color: #6366f1; }
+  .tier { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+  .tier-1 { background: #fef3c7; color: #92400e; }
+  .tier-2 { background: #dbeafe; color: #1e40af; }
+  .tier-3 { background: #f1f5f9; color: #475569; }
+  .empty { text-align: center; padding: 60px; color: #475569; font-size: 14px; }
+  .footer { padding: 20px 40px; color: #475569; font-size: 12px; border-top: 1px solid #1e293b; }
+  .howto { background: #1a1f35; border: 1px solid #334155; border-left: 3px solid #6366f1; border-radius: 8px; padding: 16px 20px; margin: 0 40px 20px; font-size: 13px; color: #94a3b8; display: none; }
+  .howto strong { color: #e2e8f0; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Keyword Hunter — Pet Mental Health & Enrichment <span class="source-badge">Google Keyword Planner CSV</span></h1>
+  <p>Generated June 03, 2026 · 40 keywords · Location: United States</p>
+</div>
+<div class="howto">
+  <strong>No API data?</strong> Export keywords from Google Keyword Planner (free) → run:
+  <code style="background:#0f172a;padding:2px 6px;border-radius:4px;color:#a5b4fc">python keyword_hunter.py --csv your_export.csv "Pet Mental Health & Enrichment"</code>
+</div>
+<div class="stats-row">
+  <div class="stat-card"><div class="val">40</div><div class="lbl">Total Keywords</div></div>
+  <div class="stat-card"><div class="val">40</div><div class="lbl">With Search Data</div></div>
+  <div class="stat-card"><div class="val">5,714</div><div class="lbl">Avg Monthly Volume</div></div>
+  <div class="stat-card"><div class="val">$2.05</div><div class="lbl">Avg CPC</div></div>
+  <div class="stat-card"><div class="val">57.1</div><div class="lbl">Top Opportunity Score</div></div>
+</div>
+<div class="controls">
+  <label>Filter:</label>
+  <input type="text" id="search-box" placeholder="Search keywords..." oninput="filterTable()">
+  <label>Intent:</label>
+  <select id="intent-filter" onchange="filterTable()">
+    <option value="">All Intents</option>
+    <option>Informational</option>
+    <option>Commercial</option>
+    <option>Transactional</option>
+    <option>Navigational</option>
+  </select>
+  <label>Min Volume:</label>
+  <select id="vol-filter" onchange="filterTable()">
+    <option value="0">Any</option>
+    <option value="100">100+</option>
+    <option value="500">500+</option>
+    <option value="1000">1,000+</option>
+    <option value="5000">5,000+</option>
+  </select>
+  <label>Tier:</label>
+  <select id="tier-filter" onchange="filterTable()">
+    <option value="0">All Tiers</option>
+    <option value="1">Tier 1 (High Opportunity)</option>
+    <option value="2">Tier 2 (Medium)</option>
+    <option value="3">Tier 3 (Low)</option>
+  </select>
+  <span id="row-count" style="margin-left:auto;font-size:12px;color:#64748b;"></span>
+</div>
+<div class="table-wrap">
+<table id="kw-table">
+<thead>
+  <tr>
+    <th onclick="sortTable(0)" data-col="0">Keyword <span class="sort-icon">↕</span></th>
+    <th onclick="sortTable(1)" data-col="1">Volume <span class="sort-icon">↕</span></th>
+    <th onclick="sortTable(2)" data-col="2">CPC <span class="sort-icon">↕</span></th>
+    <th onclick="sortTable(3)" data-col="3">Competition <span class="sort-icon">↕</span></th>
+    <th onclick="sortTable(4)" data-col="4">KD <span class="sort-icon">↕</span></th>
+    <th onclick="sortTable(5)" data-col="5">Intent <span class="sort-icon">↕</span></th>
+    <th onclick="sortTable(6)" data-col="6">Opportunity <span class="sort-icon">↕</span></th>
+    <th>Trend</th>
+    <th onclick="sortTable(8)" data-col="8">Priority <span class="sort-icon">↕</span></th>
+  </tr>
+</thead>
+<tbody id="table-body"></tbody>
+</table>
+<div id="empty-msg" class="empty" style="display:none">No keywords match your filters.</div>
+</div>
+<div class="footer">
+  Data source: Google Keyword Planner CSV · June 03, 2026 · Opportunity = volume + CPC value + low competition + low KD
+</div>
+<script>
+const rawData = [{"keyword": "dog enrichment", "keyword_lower": "dog enrichment", "vol": 18100, "cpc": 1.85, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 57.1, "spark": "", "tier": 1, "tier_label": "Tier 1"}, {"keyword": "dog anxiety", "keyword_lower": "dog anxiety", "vol": 49500, "cpc": 2.5, "comp": 0.5, "comp_label": "Medium", "comp_color": "#f59e0b", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 56.3, "spark": "", "tier": 1, "tier_label": "Tier 1"}, {"keyword": "dog enrichment toys", "keyword_lower": "dog enrichment toys", "vol": 14800, "cpc": 1.5, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 55.9, "spark": "", "tier": 1, "tier_label": "Tier 1"}, {"keyword": "dog anxiety symptoms", "keyword_lower": "dog anxiety symptoms", "vol": 12100, "cpc": 1.85, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 55.7, "spark": "", "tier": 1, "tier_label": "Tier 1"}, {"keyword": "dog separation anxiety treatment", "keyword_lower": "dog separation anxiety treatment", "vol": 5400, "cpc": 3.7, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 55.7, "spark": "", "tier": 1, "tier_label": "Tier 1"}, {"keyword": "dog mental health", "keyword_lower": "dog mental health", "vol": 8100, "cpc": 2.25, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 54.9, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "how to calm an anxious dog", "keyword_lower": "how to calm an anxious dog", "vol": 9900, "cpc": 1.4, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Informational", "intent_color": "#3b82f6", "score": 54.3, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog separation anxiety", "keyword_lower": "dog separation anxiety", "vol": 22200, "cpc": 2.85, "comp": 0.5, "comp_label": "Medium", "comp_color": "#f59e0b", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 54.0, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "best dog enrichment toys", "keyword_lower": "best dog enrichment toys", "vol": 6600, "cpc": 2.05, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Commercial", "intent_color": "#f59e0b", "score": 53.9, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog puzzle toys", "keyword_lower": "dog puzzle toys", "vol": 6600, "cpc": 1.65, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 53.3, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "best calming treats for dogs", "keyword_lower": "best calming treats for dogs", "vol": 3600, "cpc": 2.85, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Commercial", "intent_color": "#f59e0b", "score": 53.0, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog anxiety wrap", "keyword_lower": "dog anxiety wrap", "vol": 3600, "cpc": 2.4, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 52.3, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "enrichment toys for dogs", "keyword_lower": "enrichment toys for dogs", "vol": 4400, "cpc": 1.85, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 52.2, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "best dog anxiety supplement", "keyword_lower": "best dog anxiety supplement", "vol": 1900, "cpc": 3.7, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Commercial", "intent_color": "#f59e0b", "score": 52.0, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog boredom signs", "keyword_lower": "dog boredom signs", "vol": 5400, "cpc": 1.15, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 51.8, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "how to help a dog with anxiety", "keyword_lower": "how to help a dog with anxiety", "vol": 4400, "cpc": 1.4, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Informational", "intent_color": "#3b82f6", "score": 51.5, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog anxiety vest", "keyword_lower": "dog anxiety vest", "vol": 2400, "cpc": 2.6, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 51.2, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog stress signs", "keyword_lower": "dog stress signs", "vol": 3600, "cpc": 1.25, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 50.6, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "signs of anxiety in dogs", "keyword_lower": "signs of anxiety in dogs", "vol": 2900, "cpc": 1.5, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 50.2, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "cat anxiety", "keyword_lower": "cat anxiety", "vol": 6600, "cpc": 2.7, "comp": 0.5, "comp_label": "Medium", "comp_color": "#f59e0b", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 49.6, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "cat enrichment ideas", "keyword_lower": "cat enrichment ideas", "vol": 2900, "cpc": 1.05, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Informational", "intent_color": "#3b82f6", "score": 49.5, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "indoor cat enrichment", "keyword_lower": "indoor cat enrichment", "vol": 2400, "cpc": 1.25, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 49.2, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog lick mat", "keyword_lower": "dog lick mat", "vol": 1900, "cpc": 1.75, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 49.1, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "sniff mat for dogs", "keyword_lower": "sniff mat for dogs", "vol": 1600, "cpc": 1.95, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 48.8, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog enrichment subscription box", "keyword_lower": "dog enrichment subscription box", "vol": 1000, "cpc": 3.0, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 48.8, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog enrichment activities", "keyword_lower": "dog enrichment activities", "vol": 2400, "cpc": 0.95, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 48.7, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "slow feeder dog bowl", "keyword_lower": "slow feeder dog bowl", "vol": 1900, "cpc": 1.4, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 48.6, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "pet mental wellness", "keyword_lower": "pet mental wellness", "vol": 1300, "cpc": 2.05, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 48.2, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "kong dog toy", "keyword_lower": "kong dog toy", "vol": 1300, "cpc": 1.85, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 47.9, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog calming supplements", "keyword_lower": "dog calming supplements", "vol": 2900, "cpc": 3.3, "comp": 0.5, "comp_label": "Medium", "comp_color": "#f59e0b", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 47.6, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog puzzle feeder", "keyword_lower": "dog puzzle feeder", "vol": 1300, "cpc": 1.65, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 47.6, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog anxiety vs fear", "keyword_lower": "dog anxiety vs fear", "vol": 1600, "cpc": 1.05, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Commercial", "intent_color": "#f59e0b", "score": 47.5, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "how to mentally stimulate a dog", "keyword_lower": "how to mentally stimulate a dog", "vol": 1600, "cpc": 0.9, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Informational", "intent_color": "#3b82f6", "score": 47.2, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "best toys for anxious dogs", "keyword_lower": "best toys for anxious dogs", "vol": 880, "cpc": 2.15, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Commercial", "intent_color": "#f59e0b", "score": 47.0, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "thundershirt for dogs", "keyword_lower": "thundershirt for dogs", "vol": 2400, "cpc": 3.25, "comp": 0.5, "comp_label": "Medium", "comp_color": "#f59e0b", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 46.9, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "can dogs get depressed", "keyword_lower": "can dogs get depressed", "vol": 1000, "cpc": 1.2, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 46.0, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog anxiety medication", "keyword_lower": "dog anxiety medication", "vol": 4400, "cpc": 4.7, "comp": 0.85, "comp_label": "High", "comp_color": "#ef4444", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 45.9, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "dog anxiety essential oils", "keyword_lower": "dog anxiety essential oils", "vol": 720, "cpc": 1.6, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 45.5, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "natural remedies for dog anxiety", "keyword_lower": "natural remedies for dog anxiety", "vol": 590, "cpc": 1.85, "comp": 0.15, "comp_label": "Low", "comp_color": "#10b981", "kd": null, "kd_color": "#94a3b8", "intent": "Navigational", "intent_color": "#8b5cf6", "score": 45.2, "spark": "", "tier": 2, "tier_label": "Tier 2"}, {"keyword": "buy dog enrichment toys", "keyword_lower": "buy dog enrichment toys", "vol": 2400, "cpc": 2.2, "comp": 0.85, "comp_label": "High", "comp_color": "#ef4444", "kd": null, "kd_color": "#94a3b8", "intent": "Transactional", "intent_color": "#10b981", "score": 40.1, "spark": "", "tier": 2, "tier_label": "Tier 2"}];
+let sortCol = 6, sortAsc = false;
+
+function renderRows(data) {
+  const tbody = document.getElementById('table-body');
+  const empty = document.getElementById('empty-msg');
+  document.getElementById('row-count').textContent = data.length + ' keywords';
+  if (!data.length) { tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  tbody.innerHTML = data.map(r => `
+    <tr>
+      <td class="kw-cell">${r.keyword}</td>
+      <td class="vol">${r.vol ? r.vol.toLocaleString() : '<span style="color:#475569">—</span>'}</td>
+      <td class="cpc">${r.cpc ? '$'+r.cpc.toFixed(2) : '<span style="color:#475569">—</span>'}</td>
+      <td>
+        <div class="comp-bar">
+          <div class="comp-track"><div class="comp-fill" style="width:${(r.comp||0)*100}%;background:${r.comp_color}"></div></div>
+          <span style="color:${r.comp_color};font-size:12px">${r.comp_label}</span>
+        </div>
+      </td>
+      <td><span style="color:${r.kd_color};font-weight:600">${r.kd !== null && r.kd !== undefined ? r.kd : '<span style="color:#475569">—</span>'}</span></td>
+      <td><span class="badge" style="background:${r.intent_color}">${r.intent}</span></td>
+      <td><span class="score" style="color:${r.score>=60?'#10b981':r.score>=35?'#f59e0b':'#ef4444'}">${r.score}</span></td>
+      <td><span class="spark">${r.spark}</span></td>
+      <td><span class="tier tier-${r.tier}">${r.tier_label}</span></td>
+    </tr>
+  `).join('');
+}
+
+function filterTable() {
+  const q = document.getElementById('search-box').value.toLowerCase();
+  const intent = document.getElementById('intent-filter').value;
+  const minVol = parseInt(document.getElementById('vol-filter').value)||0;
+  const tier = parseInt(document.getElementById('tier-filter').value)||0;
+  let filtered = rawData.filter(r => {
+    if (q && !r.keyword_lower.includes(q)) return false;
+    if (intent && r.intent !== intent) return false;
+    if (minVol && (r.vol||0) < minVol) return false;
+    if (tier && r.tier !== tier) return false;
+    return true;
+  });
+  filtered = sortData(filtered, sortCol, sortAsc);
+  renderRows(filtered);
+}
+
+function sortData(data, col, asc) {
+  const cols = ['keyword','vol','cpc','comp','kd','intent','score','spark','tier'];
+  const key = cols[col];
+  return [...data].sort((a,b) => {
+    let av=a[key], bv=b[key];
+    if(av===null||av===undefined) av=asc?Infinity:-Infinity;
+    if(bv===null||bv===undefined) bv=asc?Infinity:-Infinity;
+    if(typeof av==='string') return asc?av.localeCompare(bv):bv.localeCompare(av);
+    return asc?av-bv:bv-av;
+  });
+}
+
+function sortTable(col) {
+  if(sortCol===col) sortAsc=!sortAsc; else {sortCol=col;sortAsc=false;}
+  document.querySelectorAll('thead th').forEach((th,i)=>{
+    th.classList.toggle('sorted',i===col);
+    const ic=th.querySelector('.sort-icon');
+    if(ic) ic.textContent=i===col?(sortAsc?'↑':'↓'):'↕';
+  });
+  filterTable();
+}
+
+sortTable(6); // default sort: Opportunity descending
+</script>
+</body>
+</html>
