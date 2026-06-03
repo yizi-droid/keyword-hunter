@@ -206,57 +206,57 @@
   <div class="article-meta">
     <span class="meta-tag">Tutorial</span>
     <span>June 2026</span>
-    <span>10 min read</span>
-    <span>For: indie developers, content creators</span>
+    <span>5 min read</span>
+    <span>For: vertical market specialists, niche marketers</span>
   </div>
 
-  <h1>I Reverse-Engineered Semrush. Here's How to Do Keyword Research for Free.</h1>
+  <h1>$119/Month for Keyword Data? Here's How to Get the Same Thing for Free.</h1>
 
   <p class="lede">
-    Semrush charges <strong>$119 a month</strong>. Ahrefs charges $129. Every indie developer building a content site has been told these tools are non-negotiable.
+    Semrush charges <strong>$119 a month</strong>. Ahrefs charges $129. Every marketer building content for a niche has been told these tools are non-negotiable.
     <br><br>
-    They're lying to you. The data comes from Google — and Google gives it away free.
-    Here's how to build the exact same workflow with a single Python script and $0.
+    They're not. The core data comes directly from Google — and Google provides it free.
+    Here's how to get the exact same keyword intelligence with a single Python script and $0.
   </p>
 
-  <h2>The thing nobody talks about</h2>
+  <h2>What Semrush actually sells you</h2>
 
   <p>
-    Every major SEO tool — Semrush, Ahrefs, Moz, Ubersuggest — sells you the same core data:
-    monthly search volume, cost-per-click, and competition level for keywords.
-  </p>
-
-  <p>
-    Where does that data come from? <strong>Google Keyword Planner.</strong> Which is part of Google Ads.
-    Which you can access for free with any Google account. No credit card. No ad spend required.
+    Every major SEO tool — Semrush, Ahrefs, Moz — sells you the same three core numbers:
+    monthly search volume, cost-per-click, and competition level.
   </p>
 
   <p>
-    This isn't a secret. It's in the documentation. It's just inconvenient to talk about if you're
-    charging $119/month for a wrapper around it.
+    All three come from <strong>Google Keyword Planner</strong> — part of Google Ads,
+    free with any Google account. No credit card. No ad spend required.
+  </p>
+
+  <p>
+    The paid tools add a layer of UI and some proprietary scoring on top. That's the product.
+    For niche keyword research — finding what your audience searches, scoring the opportunity,
+    picking targets — <strong>the Google data is identical.</strong>
   </p>
 
   <div class="callout">
-    <strong>The honest breakdown:</strong>
-    Semrush = Google Ads API data + clickstream data + a nice dashboard.
-    The clickstream data (how often people actually click) does add some value.
-    But for 90% of keyword research tasks — finding niches, checking competition, picking targets —
-    Google Keyword Planner data is identical. And it's free.
+    <strong>The comparison:</strong>
+    Semrush = Google keyword data + dashboard + $119/month.
+    Keyword Hunter = Google keyword data + smarter scoring + $0.
+    For a specialist working one vertical niche, the output is the same.
   </div>
 
-  <h2>What you actually need for keyword research</h2>
+  <h2>The three numbers that actually matter</h2>
 
-  <p>Strip away all the dashboard features, and keyword research boils down to three numbers per keyword:</p>
+  <p>Strip away all the dashboard features. Keyword research is three numbers per keyword:</p>
 
   <ol>
-    <li><strong>Monthly search volume</strong> — is anyone looking for this?</li>
-    <li><strong>CPC (cost per click)</strong> — are advertisers paying money here? If yes, there's commercial intent.</li>
-    <li><strong>Competition level</strong> — how hard is this to rank for?</li>
+    <li><strong>Monthly search volume</strong> — how many people search this per month?</li>
+    <li><strong>CPC</strong> — what are advertisers paying per click? High CPC = commercial value.</li>
+    <li><strong>Competition</strong> — how many competitors are bidding? Signals ranking difficulty.</li>
   </ol>
 
   <p>
-    Armed with these three numbers, you can calculate an <strong>opportunity score</strong> for every keyword:
-    high volume + high CPC + low competition = Tier 1 target. That's the whole game.
+    Keyword Hunter takes these three numbers and calculates an <strong>Opportunity Score</strong>:
+    high volume + high CPC + low competition = Tier 1 target. Write those first. That's the system.
   </p>
 
   <p>
@@ -265,34 +265,34 @@
 
   <h2>Step-by-step: $0 keyword research workflow</h2>
 
-  <h3>Step 1 — Get Google Keyword Planner (2 minutes)</h3>
+  <h3>Step 1 — Open Google Keyword Planner (free)</h3>
 
   <p>
     Go to <code>ads.google.com</code>. Sign in with your Google account.
-    Google will push you to create an ad campaign — click "Switch to Expert Mode" then "Create a campaign without a goal's guidance"
-    then scroll to the bottom and click "Explore your account." You're in without spending a cent.
+    Google will try to push you into creating an ad campaign.
+    Click <strong>"Switch to Expert Mode"</strong> → <strong>"Create a campaign without a goal's guidance"</strong>
+    → scroll to the bottom → <strong>"Explore your account."</strong> Done. No spending required.
   </p>
 
   <p>
-    Go to <strong>Tools → Keyword Planner → Discover new keywords</strong>.
-    Enter your seed keyword — something like "dog anxiety" or "K-12 teacher tools".
+    Go to <strong>Tools → Keyword Planner → Discover new keywords.</strong>
+    Enter your seed keyword — something like "dog anxiety" or "K-12 teacher tools."
     Hit "Get results."
   </p>
 
-  <h3>Step 2 — Download the keyword ideas</h3>
+  <h3>Step 2 — Download the CSV</h3>
 
   <p>
-    You'll see a table of keyword ideas with search volume, competition, and bid range.
-    Click the <strong>download button</strong> (top right, looks like an arrow pointing down).
-    Save the CSV. This is your raw data.
+    You'll see a table of keywords with search volume, competition, and bid range.
+    Click the <strong>download icon</strong> (top right corner — arrow pointing down).
+    Save the CSV. That file is your raw data — all you need.
   </p>
 
   <div class="callout callout-warn">
-    <strong>Note on volume ranges:</strong>
-    Google Keyword Planner shows ranges like "1K–10K" instead of exact numbers unless your account
-    has run ads recently. The ranges are still usable — they're accurate enough to separate
-    "nobody searches this" from "100k monthly searches." For more precision, a small $5 Google Ads
-    deposit unlocks exact numbers permanently.
+    <strong>Volume shows as ranges (e.g. "1K–10K") — that's fine.</strong>
+    Google shows ranges instead of exact numbers for accounts that haven't run ads.
+    The ranges are accurate enough to separate real opportunities from dead keywords.
+    Keyword Hunter handles ranges automatically — no manual conversion needed.
   </div>
 
   <h3>Step 3 — Run Keyword Hunter</h3>
@@ -426,59 +426,54 @@
     A brand new site should probably focus exclusively on Tier 1 with the score bar set higher.
   </p>
 
-  <h2>When DataForSEO makes sense (optional upgrade)</h2>
+  <h2>Run it again for a different niche</h2>
 
   <p>
-    If you want to skip the GKP CSV export step and get real-time data directly,
-    <a href="https://dataforseo.com" target="_blank">DataForSEO</a> offers the same Google Ads keyword data
-    via API at roughly <strong>$0.001–0.003 per keyword</strong> — about $1–5 for a typical research session.
+    That's the workflow. Repeat for any niche you're researching.
+    Each run generates a fresh, self-contained HTML report — one file per vertical.
+    Open it in your browser. Share it with your team. No login required, no account, no subscription.
+  </p>
+
+  <pre><span class="comment"># Education niche</span>
+<span class="cmd">python keyword_hunter.py --csv gkp_k12_teachers.csv "K-12 teacher tools"</span>
+<span class="out">✓ Report saved: reports/k12_teacher_tools_20260603.html</span>
+
+<span class="comment"># Pet niche</span>
+<span class="cmd">python keyword_hunter.py --csv gkp_pet_health.csv "pet mental health"</span>
+<span class="out">✓ Report saved: reports/pet_mental_health_20260603.html</span></pre>
+
+  <p>One seed keyword → one report → a complete content strategy for that vertical. Takes under 5 minutes.</p>
+
+  <h2>Why this works especially well for vertical specialists</h2>
+
+  <p>
+    Enterprise SEO tools are built for agencies managing hundreds of clients across every industry.
+    That's why they charge hundreds a month — they're solving a different problem.
   </p>
 
   <p>
-    That's still 95% cheaper than Semrush. And it's pay-as-you-go — no monthly commitment.
+    If you're a specialist in one vertical — pet health, education, B2B SaaS, legal, finance —
+    you already have the most valuable asset: <strong>deep market intuition.</strong>
+    You know what your audience cares about. You know the terminology.
+    You know which problems are real and which aren't.
   </p>
 
   <p>
-    With a DataForSEO key configured in <code>keyword_hunter.py</code>, you drop the <code>--csv</code> flag
-    and the tool handles everything automatically:
-  </p>
-
-  <pre><span class="comment"># No CSV needed — pulls live data</span>
-<span class="cmd">python keyword_hunter.py "pet mental health"</span>
-
-<span class="out">[1/4] Checking DataForSEO balance... OK
-[2/4] Expanding seed: 'pet mental health' → 50 keywords
-[3/4] Fetching search volume & CPC... → Got data for 48 keywords
-[4/4] Building HTML report...
-✓ Report saved: reports/pet_mental_health_20260603.html</span></pre>
-
-  <h2>The real takeaway</h2>
-
-  <p>
-    The SEO tool industry has done a remarkably good job of convincing indie developers and content
-    creators that keyword research requires a subscription product. It doesn't.
-  </p>
-
-  <p>
-    What you actually need is:
+    What you need is a targeted data layer on top of that intuition.
+    Not 10 million keywords from every industry. <strong>50–200 keywords from your niche, scored and ranked.</strong>
+    That's a two-minute CSV export and a 30-second script run.
   </p>
 
   <ol>
     <li>A Google account (free)</li>
-    <li>15 minutes in Google Keyword Planner (free)</li>
+    <li>5 minutes in Google Keyword Planner (free)</li>
     <li>One Python script (free, <a href="keyword_hunter.py" download>download it here</a>)</li>
   </ol>
-
-  <p>
-    The $119/month tools are useful if you're doing competitive backlink analysis, tracking rank positions,
-    or running large-scale audits. But for keyword research — finding what to write about,
-    checking if a niche is worth entering — you've been overpaying for years.
-  </p>
 
   <div class="callout">
     <strong>Try it on your niche right now:</strong>
     Open Google Keyword Planner, enter your seed keyword, download the CSV, run the script.
-    From zero to full keyword report in under 5 minutes. Total cost: $0.
+    From zero to a scored, prioritized keyword report in under 5 minutes. Total cost: $0.
   </div>
 
   <div class="article-footer">
