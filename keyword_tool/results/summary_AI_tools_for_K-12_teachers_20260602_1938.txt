@@ -1,0 +1,45 @@
+KEYWORD RESEARCH SUMMARY
+============================================================
+Seed keyword : AI tools for K-12 teachers
+Generated    : 20260602_1938
+Total keywords found: 23
+
+TIER BREAKDOWN
+----------------------------------------
+Tier 1 — Quick Wins  :    4  (target first)
+Tier 2 — Medium Term :   19  (build up to)
+Tier 3 — Authority   :    0  (long-term goal)
+
+INTENT BREAKDOWN
+----------------------------------------
+  informational       : 19
+  commercial          : 4
+
+TOP 20 TIER 1 KEYWORDS (by opportunity score)
+------------------------------------------------------------
+#    Keyword                                       Score    Intent
+------------------------------------------------------------
+1    best AI tools for K-12 teachers 2026          73.5     commercial
+2    AI tools for K-12 teachers vs                 73.5     commercial
+3    what is the best AI tools for K-12 teachers   69.5     commercial
+4    AI tools for K-12 teachers review             69.5     commercial
+
+TOP 10 TIER 2 KEYWORDS
+------------------------------------------------------------
+1    is AI tools for K-12 teachers free            62.5     informational
+2    free AI tools for K-12 teachers tools         62.5     informational
+3    how to use AI tools for K-12 teachers         58.5     informational
+4    what are the benefits of AI tools for K-12 t  58.5     informational
+5    how does AI tools for K-12 teachers work      58.5     informational
+6    what is AI tools for K-12 teachers            58.5     informational
+7    why use AI tools for K-12 teachers            58.5     informational
+8    can AI tools for K-12 teachers replace        58.5     informational
+9    how much does AI tools for K-12 teachers cos  58.5     informational
+10   what are examples of AI tools for K-12 teach  58.5     informational
+
+============================================================
+Next steps:
+1. Validate Tier 1 keywords in Google Keyword Planner
+2. Search each Tier 1 keyword — check if top results are thin
+3. Build content around top 5 Tier 1 commercial/transactional keywords first
+4. Run interceptor.py on top competitor domains for traffic interception targets

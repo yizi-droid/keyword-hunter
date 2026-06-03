@@ -1,0 +1,62 @@
+KEYWORD RESEARCH SUMMARY
+============================================================
+Seed keyword : AI tools for teachers
+Generated    : 20260602_1944
+Total keywords found: 253
+
+TIER BREAKDOWN
+----------------------------------------
+Tier 1 — Quick Wins  :   40  (target first)
+Tier 2 — Medium Term :  213  (build up to)
+Tier 3 — Authority   :    0  (long-term goal)
+
+INTENT BREAKDOWN
+----------------------------------------
+  informational       : 212
+  commercial          : 40
+  navigational        : 1
+
+TOP 20 TIER 1 KEYWORDS (by opportunity score)
+------------------------------------------------------------
+#    Keyword                                       Score    Intent
+------------------------------------------------------------
+1    recommended ai tools for teachers             82.0     commercial
+2    top ai tools for teachers                     78.0     commercial
+3    top ai tools for teachers free                78.0     commercial
+4    AI tools for teachers vs                      77.5     commercial
+5    what are the best ai tools for teachers       75.0     commercial
+6    what is the best ai tools for teachers        75.0     commercial
+7    what is the best free ai tool for teachers    75.0     commercial
+8    what is the best ai detection tool for teach  75.0     commercial
+9    what are the best free ai tools for teachers  75.0     commercial
+10   which ai tools are best for teachers          75.0     commercial
+11   best ai tools for teachers                    75.0     commercial
+12   best ai tools for teachers free               75.0     commercial
+13   best ai tools for teachers 2025               75.0     commercial
+14   best ai tools for teachers uk                 75.0     commercial
+15   best ai tools for teachers 2024               75.0     commercial
+16   best ai tools for teachers reddit             75.0     commercial
+17   best ai tools for teachers and students       75.0     commercial
+18   best ai tools for teachers 2026               75.0     commercial
+19   best ai tools for teachers australia          75.0     commercial
+20   best ai tools for teachers ppt                75.0     commercial
+
+TOP 10 TIER 2 KEYWORDS
+------------------------------------------------------------
+1    ai tools for teachers course                  67.0     informational
+2    free ai tools for teachers                    67.0     informational
+3    free ai tools for teachers lesson plans       67.0     informational
+4    free ai tools for teachers in india           67.0     informational
+5    free ai tools for teachers ppt                67.0     informational
+6    free ai tools for teachers and students       67.0     informational
+7    free ai tools for teachers pdf                67.0     informational
+8    free ai resources for teachers                67.0     informational
+9    free ai tools for teaching                    67.0     informational
+10   free ai tools for teaching and learning       67.0     informational
+
+============================================================
+Next steps:
+1. Validate Tier 1 keywords in Google Keyword Planner
+2. Search each Tier 1 keyword — check if top results are thin
+3. Build content around top 5 Tier 1 commercial/transactional keywords first
+4. Run interceptor.py on top competitor domains for traffic interception targets
