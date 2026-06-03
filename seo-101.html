@@ -3,892 +3,1243 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Keyword Research 101 — What Every Number Actually Means</title>
+<title>Keyword Research Guide — Keyword Hunter</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #0a0f1e;
-    --surface: #111827;
-    --surface2: #1e293b;
-    --border: #1e293b;
-    --accent: #818cf8;
-    --green: #10b981;
-    --amber: #f59e0b;
-    --red: #ef4444;
-    --blue: #3b82f6;
-    --purple: #8b5cf6;
-    --text: #f1f5f9;
-    --body: #cbd5e1;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --sidebar-bg: #ffffff;
+    --sidebar-width: 224px;
+    --topbar-h: 52px;
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
+    --accent: #2563eb;
+    --accent-bg: #eff6ff;
+    --accent-text: #1d4ed8;
+    --text: #0f172a;
+    --body: #334155;
     --muted: #64748b;
+    --subtle: #94a3b8;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --blue-bg: #eff6ff;
+    --purple: #7c3aed;
+    --purple-bg: #f5f3ff;
+    --tag-info: #dbeafe;
+    --tag-info-text: #1e40af;
+    --tag-comm: #fef3c7;
+    --tag-comm-text: #92400e;
+    --tag-tran: #d1fae5;
+    --tag-tran-text: #065f46;
+    --tag-nav: #ede9fe;
+    --tag-nav-text: #5b21b6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --radius: 8px;
   }
+
+  html { scroll-behavior: smooth; }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
     background: var(--bg);
     color: var(--body);
-    line-height: 1.75;
-    font-size: 16px;
+    font-size: 14px;
+    line-height: 1.6;
   }
 
-  /* NAV */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(10,15,30,0.95); backdrop-filter: blur(12px);
+  /* ─── TOP HEADER BAR ─── */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    height: var(--topbar-h);
+    background: var(--white);
     border-bottom: 1px solid var(--border);
-    padding: 14px 40px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .nav-brand { font-weight: 700; color: var(--text); font-size: 15px; }
-  .nav-brand span { color: var(--accent); }
-  .nav-back { color: var(--muted); text-decoration: none; font-size: 13px; }
-  .nav-back:hover { color: var(--text); }
-
-  /* LAYOUT */
-  .page {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 56px 32px 100px;
+    display: flex; align-items: center;
+    padding: 0 20px 0 0;
+    gap: 0;
   }
 
-  /* HEADER */
-  .article-eyebrow {
-    display: inline-block;
-    background: rgba(129,140,248,0.12);
-    border: 1px solid rgba(129,140,248,0.25);
-    color: var(--accent);
-    font-size: 11px; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 3px 12px; border-radius: 20px;
-    margin-bottom: 20px;
+  .topbar-brand {
+    width: var(--sidebar-width);
+    padding: 0 20px;
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 15px; color: var(--text);
+    border-right: 1px solid var(--border);
+    height: 100%;
+    flex-shrink: 0;
+    text-decoration: none;
   }
-
-  h1 {
-    font-size: clamp(30px, 4.5vw, 48px);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    color: var(--text);
-    margin-bottom: 20px;
-  }
-
-  .lede {
-    font-size: 18px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 48px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid var(--border);
-  }
-  .lede strong { color: var(--body); }
-
-  /* TABLE OF CONTENTS */
-  .toc {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px 28px;
-    margin-bottom: 48px;
-  }
-  .toc h3 { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
-  .toc ol { padding-left: 18px; }
-  .toc li { margin-bottom: 6px; font-size: 14px; }
-  .toc a { color: var(--accent); text-decoration: none; }
-  .toc a:hover { text-decoration: underline; }
-
-  /* SECTIONS */
-  .metric-section {
-    margin-bottom: 64px;
-  }
-
-  .metric-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-
-  .metric-icon {
-    width: 44px; height: 44px; border-radius: 10px;
+  .brand-icon {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--accent);
     display: flex; align-items: center; justify-content: center;
-    font-size: 20px; flex-shrink: 0; margin-top: 2px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
   }
 
-  .metric-title-group { flex: 1; }
-
-  h2 {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: -0.015em;
-    line-height: 1.2;
+  .topbar-title {
+    flex: 1; padding: 0 24px;
+    font-size: 15px; font-weight: 600; color: var(--text);
   }
 
-  .metric-subtitle {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 2px;
+  .topbar-actions {
+    display: flex; align-items: center; gap: 10px;
   }
 
-  p { margin-bottom: 16px; }
-  strong { color: var(--text); font-weight: 600; }
-
-  /* VISUAL EXAMPLE BLOCKS */
-  .example-block {
-    background: var(--surface);
+  .btn-outline {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 6px;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin: 20px 0;
+    background: var(--white);
+    font-size: 13px; color: var(--body); cursor: pointer;
+    text-decoration: none; transition: background 0.12s;
   }
-  .example-label {
+  .btn-outline:hover { background: var(--bg); }
+
+  .btn-primary {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 6px;
+    background: var(--accent); border: none;
+    font-size: 13px; color: #fff; cursor: pointer;
+    text-decoration: none; font-weight: 600;
+    transition: background 0.12s;
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+
+  /* ─── LAYOUT ─── */
+  .layout {
+    display: flex;
+    padding-top: var(--topbar-h);
+    min-height: 100vh;
+  }
+
+  /* ─── LEFT SIDEBAR ─── */
+  .sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    bottom: 0;
+    overflow-y: auto;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 12px 0 40px;
+  }
+
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* Group label */
+  .nav-group-label {
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 14px;
+    color: var(--subtle);
+    padding: 14px 16px 6px;
   }
 
-  /* BAR CHART VISUAL */
-  .bar-group { display: flex; flex-direction: column; gap: 10px; }
-  .bar-row { display: flex; align-items: center; gap: 12px; }
-  .bar-label { width: 220px; font-size: 13px; color: var(--body); flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bar-track { flex: 1; height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
-  .bar-val { width: 64px; font-size: 13px; color: var(--text); font-weight: 600; text-align: right; flex-shrink: 0; }
-
-  /* NUMBER CARD */
-  .number-cards { display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
-  .num-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 20px;
-    flex: 1; min-width: 140px;
-    text-align: center;
-  }
-  .num-card .val { font-size: 28px; font-weight: 800; color: var(--text); }
-  .num-card .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
-
-  /* INTENT BADGES */
-  .intent-grid { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
-  .intent-row {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 18px;
-    display: flex; gap: 14px; align-items: flex-start;
-  }
-  .intent-badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 11px; font-weight: 700;
-    color: #fff;
-    flex-shrink: 0;
-    margin-top: 1px;
-    white-space: nowrap;
-  }
-  .intent-content h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-  .intent-content p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
-  .intent-content .kw-examples { margin-top: 6px; font-size: 12px; color: var(--muted); }
-  .intent-content .kw-examples span {
-    display: inline-block;
-    background: var(--surface2);
-    border-radius: 4px;
-    padding: 1px 8px;
-    margin: 2px;
+  /* Nav item */
+  .nav-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 16px;
+    font-size: 13px;
     color: var(--body);
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 0;
+    transition: background 0.1s;
+    position: relative;
+  }
+  .nav-item:hover { background: var(--bg); color: var(--text); }
+  .nav-item.active {
+    background: var(--accent-bg);
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+  .nav-item.active::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--accent); border-radius: 0 2px 2px 0;
   }
 
-  /* COMPETITION VISUAL */
-  .comp-scale {
-    display: flex;
-    border-radius: 8px;
-    overflow: hidden;
-    height: 36px;
-    margin: 16px 0;
-    font-size: 12px;
+  /* Sub-item (indented) */
+  .nav-sub {
+    padding-left: 32px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .nav-sub.active { padding-left: 32px; }
+
+  /* Collapsible parent */
+  .nav-parent {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 16px;
+    font-size: 13px; font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.1s;
+  }
+  .nav-parent:hover { background: var(--bg); }
+
+  .nav-chevron {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--subtle);
+    transition: transform 0.2s;
+  }
+  .nav-parent.open .nav-chevron { transform: rotate(90deg); }
+
+  .nav-tag {
+    font-size: 10px; font-weight: 700;
+    padding: 1px 6px; border-radius: 10px;
+    margin-left: auto;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Page header strip */
+  .page-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px 0;
+  }
+
+  .page-header h1 {
+    font-size: 22px;
     font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .page-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  /* Tab bar under page header */
+  .tab-bar {
+    display: flex; gap: 0;
+    border-top: 1px solid var(--border);
+    margin: 0 -32px; padding: 0 32px;
+  }
+  .tab {
+    padding: 10px 16px;
+    font-size: 13px; font-weight: 500;
+    color: var(--muted);
+    cursor: pointer; text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.1s;
+    margin-bottom: -1px;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+  /* ─── CONTENT AREA ─── */
+  .content {
+    padding: 28px 32px 60px;
+    max-width: 900px;
+  }
+
+  /* Section heading */
+  .section-heading {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 36px 0 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-heading:first-child { margin-top: 0; }
+
+  .section-icon {
+    width: 30px; height: 30px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--text); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .card-title .badge {
+    font-size: 10px; font-weight: 700;
+    padding: 2px 8px; border-radius: 20px;
+    background: var(--accent-bg); color: var(--accent-text);
+  }
+
+  p { margin-bottom: 12px; color: var(--body); }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+
+  /* ─── METRIC CARD (large hero stat) ─── */
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .metric-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .metric-card .label {
+    font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .metric-card .value {
+    font-size: 22px; font-weight: 800; color: var(--text);
+    line-height: 1.1;
+  }
+  .metric-card .sub {
+    font-size: 11px; color: var(--muted); margin-top: 4px;
+  }
+  .metric-card.highlight { border-color: var(--accent); }
+  .metric-card.highlight .value { color: var(--accent); }
+
+  /* ─── BAR CHART ─── */
+  .bar-list { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .bar-label { width: 200px; flex-shrink: 0; color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { flex: 1; height: 7px; background: var(--bg); border-radius: 4px; overflow: hidden; border: 1px solid var(--border-light); }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-val { width: 72px; text-align: right; font-weight: 600; color: var(--text); flex-shrink: 0; font-size: 12px; }
+
+  /* ─── COMPETITION SCALE ─── */
+  .comp-scale {
+    display: flex; border-radius: 6px; overflow: hidden; height: 32px;
+    border: 1px solid var(--border); margin: 12px 0;
   }
   .comp-seg {
     display: flex; align-items: center; justify-content: center;
-    flex: 1; color: #fff;
+    flex: 1; font-size: 12px; font-weight: 700; color: #fff; gap: 4px;
   }
 
-  /* KD METER */
-  .kd-meter {
-    background: var(--surface);
+  /* ─── INTENT ROWS ─── */
+  .intent-list { display: flex; flex-direction: column; gap: 10px; }
+  .intent-row {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 20px;
-    margin: 16px 0;
+    border-radius: 6px;
+    padding: 12px 16px;
   }
-  .kd-track {
-    height: 12px; border-radius: 6px;
-    background: linear-gradient(90deg, #10b981 0%, #f59e0b 50%, #ef4444 100%);
-    position: relative; margin: 10px 0;
+  .intent-badge {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 20px; font-size: 11px; font-weight: 700;
+    flex-shrink: 0; margin-top: 1px; white-space: nowrap;
   }
-  .kd-needle {
-    position: absolute; top: -4px;
-    width: 4px; height: 20px;
-    background: #fff;
-    border-radius: 2px;
-    box-shadow: 0 0 6px rgba(0,0,0,0.5);
+  .intent-body h4 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .intent-body p { font-size: 12px; color: var(--muted); margin: 0; }
+  .kw-chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .kw-chip {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1px 8px;
+    font-size: 11px; color: var(--body);
   }
-  .kd-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
-  .kd-example { font-size: 13px; margin-top: 8px; }
 
-  /* OPPORTUNITY SCORE */
-  .score-formula {
-    background: #020617;
-    border: 1px solid var(--border);
-    border-radius: 10px;
+  /* ─── FORMULA BLOCK ─── */
+  .formula-block {
+    background: #0f172a;
+    border-radius: var(--radius);
     padding: 20px 24px;
     font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 2;
-    margin: 20px 0;
+    border: 1px solid #1e293b;
   }
-  .score-formula .line { display: flex; align-items: center; gap: 16px; }
-  .score-formula .pts { color: var(--accent); font-weight: 700; width: 70px; text-align: right; flex-shrink: 0; }
-  .score-formula .desc { color: var(--body); }
-  .score-formula .comment { color: var(--muted); font-size: 12px; }
-  .score-formula .total { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
-  .score-formula .total .pts { color: var(--green); font-size: 15px; }
+  .formula-row { display: flex; align-items: center; gap: 16px; }
+  .formula-pts { color: #818cf8; font-weight: 700; width: 64px; text-align: right; flex-shrink: 0; }
+  .formula-desc { color: #94a3b8; }
+  .formula-comment { color: #475569; font-size: 11px; }
+  .formula-total { border-top: 1px solid #1e293b; margin-top: 6px; padding-top: 6px; }
+  .formula-total .formula-pts { color: #10b981; font-size: 14px; }
+  .formula-total .formula-desc { color: #f1f5f9; font-weight: 700; }
 
-  /* TIER TABLE */
-  .tier-table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin: 20px 0; font-size: 14px; }
-  .tier-table thead th { background: var(--surface2); padding: 10px 16px; text-align: left; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
-  .tier-table tbody td { padding: 12px 16px; border-bottom: 1px solid #1a2236; }
-  .tier-table tbody tr:last-child td { border-bottom: none; }
-  .tier-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
-  .tier-1-badge { background: #fef3c7; color: #92400e; }
-  .tier-2-badge { background: #dbeafe; color: #1e40af; }
-  .tier-3-badge { background: #f1f5f9; color: #475569; }
+  /* ─── DATA TABLE ─── */
+  .data-table {
+    width: 100%; border-collapse: collapse;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; font-size: 13px;
+    box-shadow: var(--shadow-sm);
+  }
+  .data-table thead th {
+    background: var(--bg);
+    padding: 9px 14px;
+    text-align: left;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .data-table tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--body);
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table tbody tr:hover td { background: var(--bg); }
 
-  /* CALLOUT */
+  /* Tier badges */
+  .tier { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+  .t1 { background: #fef3c7; color: #92400e; }
+  .t2 { background: #dbeafe; color: #1e40af; }
+  .t3 { background: #f1f5f9; color: #475569; }
+
+  /* ─── CALLOUT ─── */
   .callout {
-    background: rgba(16,185,129,0.07);
-    border: 1px solid rgba(16,185,129,0.2);
-    border-left: 3px solid var(--green);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin: 20px 0;
-    font-size: 14px;
+    display: flex; gap: 12px;
+    background: var(--green-bg);
+    border: 1px solid #a7f3d0;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin: 14px 0;
+    font-size: 13px;
   }
-  .callout strong { color: var(--green); }
-  .callout-blue { background: rgba(59,130,246,0.07); border-color: rgba(59,130,246,0.2); border-left-color: var(--blue); }
-  .callout-blue strong { color: #60a5fa; }
-  .callout-amber { background: rgba(245,158,11,0.07); border-color: rgba(245,158,11,0.2); border-left-color: var(--amber); }
-  .callout-amber strong { color: var(--amber); }
+  .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body strong { color: var(--green); display: block; margin-bottom: 3px; }
+  .callout-body p { color: var(--body); margin: 0; font-size: 13px; }
+  .callout.warn { background: var(--amber-bg); border-color: #fcd34d; }
+  .callout.warn .callout-body strong { color: var(--amber); }
+  .callout.info { background: var(--blue-bg); border-color: #93c5fd; }
+  .callout.info .callout-body strong { color: var(--accent); }
+  .callout.purple { background: var(--purple-bg); border-color: #c4b5fd; }
+  .callout.purple .callout-body strong { color: var(--purple); }
 
-  /* DIVIDER */
-  .divider { border: none; border-top: 1px solid var(--border); margin: 56px 0; }
+  /* ─── QUICK REF TABLE ─── */
+  .quick-ref {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .qr-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+  }
+  .qr-row:last-child { border-bottom: none; }
+  .qr-key { padding: 11px 16px; font-weight: 700; color: var(--text); background: var(--bg); border-right: 1px solid var(--border-light); }
+  .qr-val { padding: 11px 16px; color: var(--body); }
 
-  /* SAMPLE TABLE */
-  .sample-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin: 20px 0; }
-  .sample-table thead th { background: var(--surface2); padding: 9px 14px; text-align: left; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
-  .sample-table tbody td { padding: 9px 14px; border-bottom: 1px solid #151e30; }
-  .sample-table tbody tr:last-child td { border-bottom: none; }
+  /* ─── KD GRADIENT BAR ─── */
+  .kd-track {
+    height: 10px; border-radius: 5px;
+    background: linear-gradient(90deg, #10b981 0%, #f59e0b 55%, #dc2626 100%);
+    position: relative; margin: 10px 0 4px;
+  }
+  .kd-needle {
+    position: absolute; top: -5px;
+    width: 3px; height: 20px;
+    background: var(--text); border-radius: 2px;
+  }
+  .kd-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
 
-  /* CHECKLIST */
-  .checklist { list-style: none; padding: 0; margin: 20px 0; display: flex; flex-direction: column; gap: 10px; }
-  .checklist li { display: flex; gap: 10px; font-size: 15px; }
+  /* ─── CONTENT PLAN ─── */
+  .plan-row {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+  }
+  .plan-row:last-child { border-bottom: none; }
+  .plan-month { flex-shrink: 0; width: 64px; font-weight: 700; color: var(--muted); font-size: 12px; }
+  .plan-body { flex: 1; }
+  .plan-body strong { color: var(--text); }
+  .plan-kws { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .plan-kw { background: var(--accent-bg); color: var(--accent-text); border-radius: 4px; padding: 1px 8px; font-size: 11px; font-weight: 600; }
+
+  /* ─── SECTION DIVIDER ─── */
+  .section-divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .checklist li { display: flex; gap: 10px; font-size: 13px; }
   .checklist li::before { content: "✓"; color: var(--green); font-weight: 700; flex-shrink: 0; }
 
-  /* FOOTER */
-  .article-footer { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
-  .article-footer a { color: var(--accent); text-decoration: none; }
-  .article-footer a:hover { text-decoration: underline; }
+  /* ─── SECTION ANCHOR OFFSET ─── */
+  .anchor { scroll-margin-top: calc(var(--topbar-h) + 16px); }
 
-  @media (max-width: 600px) {
-    .page { padding: 40px 20px 80px; }
-    nav { padding: 12px 20px; }
-    .bar-label { width: 140px; }
-    .number-cards { flex-direction: column; }
+  @media (max-width: 768px) {
+    :root { --sidebar-width: 0px; }
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .content { padding: 20px 16px 60px; }
+    .page-header { padding: 16px 16px 0; }
+    .tab-bar { margin: 0 -16px; padding: 0 16px; overflow-x: auto; }
+    .topbar-brand { width: auto; }
   }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-brand">🔍 Keyword<span>Hunter</span></div>
-  <a class="nav-back" href="keyword-hunter-landing.html">← Back to tool</a>
-</nav>
-
-<div class="page">
-
-  <div class="article-eyebrow">SEO Basics — No Jargon</div>
-
-  <h1>Every keyword metric explained.<br>What to look at. What to ignore.</h1>
-
-  <p class="lede">
-    You open a keyword tool and see: Search Volume, KD, CPC, Competition, Search Intent, Opportunity Score.
-    <strong>Nobody told you what any of this means or which ones actually matter.</strong>
-    This page explains each one in plain language, with real examples.
-  </p>
-
-  <!-- TABLE OF CONTENTS -->
-  <div class="toc">
-    <h3>In this guide</h3>
-    <ol>
-      <li><a href="#volume">Search Volume — how many people search this?</a></li>
-      <li><a href="#cpc">CPC — is there money in this topic?</a></li>
-      <li><a href="#competition">Competition — how hard to show up in ads?</a></li>
-      <li><a href="#kd">KD (Keyword Difficulty) — how hard to rank on Google?</a></li>
-      <li><a href="#intent">Search Intent — what does the searcher actually want?</a></li>
-      <li><a href="#opportunity">Opportunity Score — the number that combines everything</a></li>
-      <li><a href="#tiers">Tiers — how to prioritize your keyword list</a></li>
-      <li><a href="#workflow">The decision flow — how to actually use all this</a></li>
-    </ol>
+<!-- ─── TOP BAR ─── -->
+<header class="topbar">
+  <a href="keyword-hunter-landing.html" class="topbar-brand">
+    <div class="brand-icon">🔍</div>
+    KeywordHunter
+  </a>
+  <div class="topbar-title">Keyword Metrics Guide</div>
+  <div class="topbar-actions">
+    <a href="reports/pet_mental_health_enrichment_20260603.html" class="btn-outline" target="_blank">
+      ↗ Demo Report
+    </a>
+    <a href="keyword_hunter.py" class="btn-primary" download>
+      ↓ Download Tool
+    </a>
   </div>
+</header>
 
-  <!-- ─── 1. SEARCH VOLUME ─── -->
-  <div class="metric-section" id="volume">
-    <div class="metric-header">
-      <div class="metric-icon" style="background:rgba(129,140,248,0.12);border:1px solid rgba(129,140,248,0.25)">📊</div>
-      <div class="metric-title-group">
-        <h2>Search Volume</h2>
-        <div class="metric-subtitle">How many people search this keyword per month</div>
+<div class="layout">
+
+  <!-- ─── LEFT SIDEBAR ─── -->
+  <nav class="sidebar">
+
+    <div class="nav-group-label">Overview</div>
+    <a href="#intro" class="nav-item nav-sub active" onclick="setActive(this)">What is keyword research</a>
+    <a href="#how-data" class="nav-item nav-sub" onclick="setActive(this)">Where the data comes from</a>
+
+    <div class="nav-group-label">Core Metrics</div>
+    <a href="#volume" class="nav-item nav-sub" onclick="setActive(this)">Search Volume</a>
+    <a href="#cpc" class="nav-item nav-sub" onclick="setActive(this)">CPC — Cost Per Click</a>
+    <a href="#competition" class="nav-item nav-sub" onclick="setActive(this)">Competition</a>
+    <a href="#kd" class="nav-item nav-sub" onclick="setActive(this)">KD — Keyword Difficulty</a>
+
+    <div class="nav-group-label">Analysis</div>
+    <a href="#intent" class="nav-item nav-sub" onclick="setActive(this)">Search Intent</a>
+    <a href="#opportunity" class="nav-item nav-sub" onclick="setActive(this)">Opportunity Score</a>
+    <a href="#tiers" class="nav-item nav-sub" onclick="setActive(this)">Priority Tiers</a>
+
+    <div class="nav-group-label">Action</div>
+    <a href="#decision" class="nav-item nav-sub" onclick="setActive(this)">Decision Flow</a>
+    <a href="#plan" class="nav-item nav-sub" onclick="setActive(this)">90-Day Content Plan</a>
+    <a href="#quickref" class="nav-item nav-sub" onclick="setActive(this)">Quick Reference</a>
+
+    <div class="nav-group-label">Tool</div>
+    <a href="keyword-hunter-landing.html" class="nav-item nav-sub">← Back to Home</a>
+    <a href="tutorial.html" class="nav-item nav-sub">How to Get Free Data</a>
+
+  </nav>
+
+  <!-- ─── MAIN ─── -->
+  <main class="main">
+
+    <!-- Page header -->
+    <div class="page-header">
+      <h1>Keyword Research Metrics Guide</h1>
+      <p>Every number explained — what it means, what's a good value, and how to act on it.</p>
+      <div class="tab-bar">
+        <a href="#intro" class="tab active">Guide</a>
+        <a href="tutorial.html" class="tab">Free Data Tutorial</a>
+        <a href="reports/pet_mental_health_enrichment_20260603.html" class="tab" target="_blank">Demo Report ↗</a>
       </div>
     </div>
 
-    <p>
-      Search volume is the simplest metric: roughly how many times per month people type
-      this exact phrase into Google. It's a monthly average, usually over the past 12 months.
-    </p>
+    <!-- Content -->
+    <div class="content">
 
-    <p>
-      <strong>Why it matters:</strong> No volume = no audience. If 10 people a month search
-      for something, even a #1 ranking gets you almost no traffic.
-    </p>
-
-    <div class="example-block">
-      <div class="example-label">Volume comparison — pet mental health niche</div>
-      <div class="bar-group">
-        <div class="bar-row">
-          <div class="bar-label">dog anxiety</div>
-          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#6366f1"></div></div>
-          <div class="bar-val">49,500/mo</div>
+      <!-- ─── INTRO ─── -->
+      <div id="intro" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#eff6ff">📖</div>
+          What is keyword research?
         </div>
-        <div class="bar-row">
-          <div class="bar-label">dog enrichment</div>
-          <div class="bar-track"><div class="bar-fill" style="width:37%;background:#6366f1"></div></div>
-          <div class="bar-val">18,100/mo</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">dog mental health</div>
-          <div class="bar-track"><div class="bar-fill" style="width:16%;background:#6366f1"></div></div>
-          <div class="bar-val">8,100/mo</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">pet mental wellness</div>
-          <div class="bar-track"><div class="bar-fill" style="width:3%;background:#6366f1"></div></div>
-          <div class="bar-val">1,300/mo</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">dog anxiety vs fear</div>
-          <div class="bar-track"><div class="bar-fill" style="width:1%;background:#6366f1"></div></div>
-          <div class="bar-val">1,600/mo</div>
-        </div>
-      </div>
-    </div>
 
-    <div class="callout callout-amber">
-      <strong>Common mistake:</strong>
-      Chasing the highest-volume keyword. "Dog anxiety" (49,500/mo) sounds amazing —
-      but it's also the most competitive. A new site has near-zero chance of ranking #1 for it.
-      "Dog enrichment" (18,100/mo) at low competition is a far better starting point.
-    </div>
-
-    <p>
-      <strong>Practical threshold for a new site:</strong> Look for keywords with
-      500–10,000 searches/month. High enough to matter, low enough that big sites haven't
-      completely locked up the top results.
-    </p>
-  </div>
-
-  <hr class="divider">
-
-  <!-- ─── 2. CPC ─── -->
-  <div class="metric-section" id="cpc">
-    <div class="metric-header">
-      <div class="metric-icon" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25)">💰</div>
-      <div class="metric-title-group">
-        <h2>CPC — Cost Per Click</h2>
-        <div class="metric-subtitle">What advertisers pay to appear next to this keyword</div>
-      </div>
-    </div>
-
-    <p>
-      CPC is the average amount an advertiser pays Google every time someone clicks their ad
-      for this keyword. It has nothing to do with you paying anything — you're just reading
-      what the market thinks this keyword is worth.
-    </p>
-
-    <p>
-      <strong>Why it matters as a content creator:</strong> High CPC = advertisers are making
-      money from this topic = the audience has purchasing intent = you can monetize with ads
-      or affiliate links. Low CPC = informational topic, harder to monetize directly.
-    </p>
-
-    <div class="example-block">
-      <div class="example-label">CPC comparison — what's worth more to advertisers</div>
-      <div class="bar-group">
-        <div class="bar-row">
-          <div class="bar-label">dog anxiety medication</div>
-          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#10b981"></div></div>
-          <div class="bar-val" style="color:#10b981">$4.70</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">best calming treats for dogs</div>
-          <div class="bar-track"><div class="bar-fill" style="width:61%;background:#10b981"></div></div>
-          <div class="bar-val" style="color:#10b981">$2.85</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">dog anxiety symptoms</div>
-          <div class="bar-track"><div class="bar-fill" style="width:39%;background:#10b981"></div></div>
-          <div class="bar-val" style="color:#10b981">$1.85</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">how to calm an anxious dog</div>
-          <div class="bar-track"><div class="bar-fill" style="width:30%;background:#10b981"></div></div>
-          <div class="bar-val" style="color:#10b981">$1.40</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">dog enrichment activities</div>
-          <div class="bar-track"><div class="bar-fill" style="width:21%;background:#64748b"></div></div>
-          <div class="bar-val" style="color:#64748b">$0.95</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="callout">
-      <strong>How to read this:</strong>
-      "Best calming treats for dogs" ($2.85 CPC) means pet product companies are paying nearly $3
-      every time someone clicks their ad. That tells you: people searching this are ready to buy.
-      Write a "best calming treats" roundup article and affiliate revenue follows naturally.
-    </div>
-
-    <p>
-      <strong>Rule of thumb:</strong> CPC under $0.50 = informational content, monetize with display ads.
-      CPC $1–5 = commercial content, affiliate links work well. CPC above $5 = high-value niche,
-      potentially lucrative but usually more competitive.
-    </p>
-  </div>
-
-  <hr class="divider">
-
-  <!-- ─── 3. COMPETITION ─── -->
-  <div class="metric-section" id="competition">
-    <div class="metric-header">
-      <div class="metric-icon" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25)">⚔️</div>
-      <div class="metric-title-group">
-        <h2>Competition</h2>
-        <div class="metric-subtitle">How many advertisers are bidding on this keyword</div>
-      </div>
-    </div>
-
-    <p>
-      Competition in Google Keyword Planner is <strong>not</strong> how hard it is to rank
-      organically (that's KD, covered next). It's specifically how many advertisers are
-      competing in Google Ads for this keyword.
-    </p>
-
-    <p>
-      But it's still a useful proxy: lots of advertisers = lots of commercial interest =
-      lots of content out there. Low advertiser competition often means the organic side
-      is also less crowded.
-    </p>
-
-    <div class="example-block">
-      <div class="example-label">Competition scale</div>
-      <div class="comp-scale">
-        <div class="comp-seg" style="background:#10b981">Low<br><span style="font-size:10px;font-weight:400;opacity:0.85">0–0.3</span></div>
-        <div class="comp-seg" style="background:#f59e0b">Medium<br><span style="font-size:10px;font-weight:400;opacity:0.85">0.3–0.7</span></div>
-        <div class="comp-seg" style="background:#ef4444">High<br><span style="font-size:10px;font-weight:400;opacity:0.85">0.7–1.0</span></div>
-      </div>
-      <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13px;">
-        <div style="display:flex;gap:10px;align-items:center">
-          <span style="color:#10b981;font-weight:700;width:64px">Low</span>
-          <span style="color:var(--muted)">Few advertisers. Easier to get noticed. Often newer or niche topics.</span>
-        </div>
-        <div style="display:flex;gap:10px;align-items:center">
-          <span style="color:#f59e0b;font-weight:700;width:64px">Medium</span>
-          <span style="color:var(--muted)">Active advertiser space. Some competition but not locked up.</span>
-        </div>
-        <div style="display:flex;gap:10px;align-items:center">
-          <span style="color:#ef4444;font-weight:700;width:64px">High</span>
-          <span style="color:var(--muted)">Saturated. Big brands are spending heavily here. Harder to break in.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="callout callout-blue">
-      <strong>Important distinction:</strong>
-      Competition in GKP = paid ads competition. It's not the same as how hard it is to rank
-      in organic (free) search results. A keyword can be Low in GKP but still have tough organic
-      competition because established blogs dominate the first page.
-      That's where KD comes in.
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- ─── 4. KD ─── -->
-  <div class="metric-section" id="kd">
-    <div class="metric-header">
-      <div class="metric-icon" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25)">🏔️</div>
-      <div class="metric-title-group">
-        <h2>KD — Keyword Difficulty</h2>
-        <div class="metric-subtitle">How hard it is to rank on the first page of Google</div>
-      </div>
-    </div>
-
-    <p>
-      KD (also called Keyword Difficulty or SEO Difficulty) is a 0–100 score that estimates
-      how difficult it is to appear on the first page of Google's organic (non-ad) results
-      for a given keyword.
-    </p>
-
-    <p>
-      It's calculated from the backlink profiles of the pages currently ranking #1–10.
-      Pages with lots of backlinks from authoritative sites are hard to outrank.
-      Pages with few backlinks = opportunity.
-    </p>
-
-    <div class="example-block">
-      <div class="example-label">KD scale — what each range means</div>
-
-      <div class="kd-meter">
-        <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Keyword Difficulty (0–100)</div>
-        <div class="kd-track">
-          <div class="kd-needle" style="left:22%"></div>
-        </div>
-        <div class="kd-labels">
-          <span>0 — Easy</span>
-          <span>50 — Medium</span>
-          <span>100 — Impossible</span>
+        <div class="card">
+          <p>
+            Keyword research is the process of finding words and phrases people type into Google,
+            then deciding which ones are worth creating content for. The goal: find topics with
+            <strong>enough searches to matter</strong>, <strong>commercial value</strong>, and
+            <strong>realistic competition</strong> for your site's current authority.
+          </p>
+          <p>
+            Most people do this wrong. They either target keywords with too much competition
+            (and never rank) or too little volume (and rank for something nobody searches).
+            The metrics below help you avoid both traps.
+          </p>
         </div>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;font-size:13px;">
-        <div style="display:flex;gap:10px">
-          <span style="width:80px;flex-shrink:0;font-weight:700;color:#10b981">KD 0–29</span>
-          <span style="color:var(--muted)"><strong style="color:var(--text)">Easy.</strong> A new site with a well-written article can rank within a few months. Most of these are long-tail, specific phrases.</span>
+      <!-- ─── WHERE DATA COMES FROM ─── -->
+      <div id="how-data" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#f0fdf4">🏛️</div>
+          Where the data comes from
         </div>
-        <div style="display:flex;gap:10px">
-          <span style="width:80px;flex-shrink:0;font-weight:700;color:#f59e0b">KD 30–59</span>
-          <span style="color:var(--muted)"><strong style="color:var(--text)">Moderate.</strong> Ranking requires consistent content and some backlinks. Realistic for a site that's been publishing 6–12 months.</span>
+
+        <div class="card">
+          <p>
+            Every major SEO tool — Semrush, Ahrefs, Moz — gets its core keyword data from
+            <strong>Google's own advertising infrastructure</strong>. Google publishes this data
+            to help advertisers decide which keywords to bid on. It includes search volume, CPC,
+            and competition level.
+          </p>
+          <p>
+            <strong>Google Keyword Planner</strong> (free with any Google account) gives you
+            direct access to this same data. Keyword Hunter reads that export and turns it into
+            a structured report — the same output as a $119/month subscription, at $0.
+          </p>
         </div>
-        <div style="display:flex;gap:10px">
-          <span style="width:80px;flex-shrink:0;font-weight:700;color:#ef4444">KD 60–100</span>
-          <span style="color:var(--muted)"><strong style="color:var(--text)">Hard.</strong> Dominated by established sites with thousands of backlinks. Targeting these early is usually a waste of time.</span>
-        </div>
-      </div>
-    </div>
 
-    <div class="callout callout-amber">
-      <strong>Note:</strong>
-      KD is not available from Google Keyword Planner — it's calculated by SEO tools
-      (Semrush, Ahrefs, DataForSEO). In Keyword Hunter, KD is shown when using the
-      DataForSEO API mode. In CSV mode, it's left blank — but Volume + Competition
-      still give you 80% of the signal you need.
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- ─── 5. SEARCH INTENT ─── -->
-  <div class="metric-section" id="intent">
-    <div class="metric-header">
-      <div class="metric-icon" style="background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.25)">🧠</div>
-      <div class="metric-title-group">
-        <h2>Search Intent</h2>
-        <div class="metric-subtitle">What the person actually wants when they type this</div>
-      </div>
-    </div>
-
-    <p>
-      Two keywords can have the same volume but require completely different content.
-      "Dog anxiety" and "buy dog anxiety vest" both get searches — but the first person
-      wants information, the second person wants to buy something right now.
-    </p>
-
-    <p>
-      <strong>Writing the wrong type of content for an intent is one of the most common SEO mistakes.</strong>
-      A buying guide won't rank for an informational query. A how-to article won't convert
-      someone ready to purchase.
-    </p>
-
-    <div class="intent-grid">
-      <div class="intent-row">
-        <span class="intent-badge" style="background:#3b82f6">Informational</span>
-        <div class="intent-content">
-          <h4>They want to learn something</h4>
-          <p>Write an educational article, guide, or explainer. Don't try to sell them anything yet — they're in research mode.</p>
-          <div class="kw-examples">
-            <span>how to calm an anxious dog</span>
-            <span>dog anxiety symptoms</span>
-            <span>can dogs get depressed</span>
+        <div class="callout info">
+          <div class="callout-icon">ℹ️</div>
+          <div class="callout-body">
+            <strong>One real difference</strong>
+            <p>Ahrefs and Semrush add clickstream data (actual click-through tracking) which gives more precise volume estimates. For most keyword research tasks, GKP data is accurate enough to make good decisions.</p>
           </div>
         </div>
       </div>
-      <div class="intent-row">
-        <span class="intent-badge" style="background:#f59e0b">Commercial</span>
-        <div class="intent-content">
-          <h4>They're comparing options before buying</h4>
-          <p>Write a "best of" roundup or comparison review. Affiliate links work extremely well here. They're close to buying but still deciding.</p>
-          <div class="kw-examples">
-            <span>best calming treats for dogs</span>
-            <span>dog anxiety vest review</span>
-            <span>thundershirt vs medication</span>
+
+      <hr class="section-divider">
+
+      <!-- ─── SEARCH VOLUME ─── -->
+      <div id="volume" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#eff6ff">📊</div>
+          Search Volume
+        </div>
+
+        <div class="metric-row">
+          <div class="metric-card">
+            <div class="label">Definition</div>
+            <div class="value" style="font-size:15px;font-weight:700;color:var(--body)">Avg. monthly searches</div>
+            <div class="sub">12-month rolling average</div>
+          </div>
+          <div class="metric-card highlight">
+            <div class="label">Sweet spot (new site)</div>
+            <div class="value">500–10K</div>
+            <div class="sub">per month</div>
+          </div>
+          <div class="metric-card">
+            <div class="label">Avoid</div>
+            <div class="value" style="font-size:15px;font-weight:600;color:var(--red)">&lt;100 or &gt;50K</div>
+            <div class="sub">too small or too competitive</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Volume comparison — Pet Mental Health niche</div>
+          <div class="bar-list">
+            <div class="bar-row">
+              <div class="bar-label">dog anxiety</div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%;background:#6366f1"></div></div>
+              <div class="bar-val">49,500/mo</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">dog separation anxiety</div>
+              <div class="bar-track"><div class="bar-fill" style="width:45%;background:#6366f1"></div></div>
+              <div class="bar-val">22,200/mo</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">dog enrichment</div>
+              <div class="bar-track"><div class="bar-fill" style="width:37%;background:#6366f1"></div></div>
+              <div class="bar-val">18,100/mo</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">dog mental health</div>
+              <div class="bar-track"><div class="bar-fill" style="width:16%;background:#818cf8"></div></div>
+              <div class="bar-val">8,100/mo</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">pet mental wellness</div>
+              <div class="bar-track"><div class="bar-fill" style="width:3%;background:#c7d2fe"></div></div>
+              <div class="bar-val">1,300/mo</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-body">
+            <strong>Common mistake: chasing the biggest number</strong>
+            <p>"Dog anxiety" (49,500/mo) looks great, but it's dominated by WebMD-level sites with millions of backlinks. "Dog enrichment" (18,100/mo) with Low competition is a far better target for a new site.</p>
           </div>
         </div>
       </div>
-      <div class="intent-row">
-        <span class="intent-badge" style="background:#10b981">Transactional</span>
-        <div class="intent-content">
-          <h4>They're ready to buy right now</h4>
-          <p>These people have their wallet out. Product pages, checkout flows, or affiliate redirect pages. Highest monetization potential, but also highest competition.</p>
-          <div class="kw-examples">
-            <span>buy dog enrichment toys</span>
-            <span>dog anxiety medication price</span>
-            <span>dog enrichment subscription box</span>
+
+      <hr class="section-divider">
+
+      <!-- ─── CPC ─── -->
+      <div id="cpc" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#f0fdf4">💰</div>
+          CPC — Cost Per Click
+        </div>
+
+        <div class="metric-row">
+          <div class="metric-card">
+            <div class="label">Definition</div>
+            <div class="value" style="font-size:15px;font-weight:700;color:var(--body)">Advertiser bid price</div>
+            <div class="sub">what companies pay Google per click</div>
+          </div>
+          <div class="metric-card">
+            <div class="label">Low monetization</div>
+            <div class="value" style="color:var(--muted)">$0–$0.50</div>
+            <div class="sub">informational topics</div>
+          </div>
+          <div class="metric-card highlight">
+            <div class="label">Strong affiliate potential</div>
+            <div class="value" style="color:var(--green)">$1–$5</div>
+            <div class="sub">commercial intent topics</div>
+          </div>
+          <div class="metric-card">
+            <div class="label">High value niche</div>
+            <div class="value" style="color:var(--amber)">$5+</div>
+            <div class="sub">finance, legal, medical</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">What CPC tells you as a content creator</div>
+          <p>
+            You are not paying CPC — advertisers are. But the number tells you:
+            <strong>how much money companies think a visitor is worth.</strong>
+          </p>
+          <p>
+            If advertisers pay $3.70 per click for "dog separation anxiety treatment," that means
+            someone landing on that page has real buying intent. Write a roundup of treatments +
+            affiliate links to products, and you can monetize that traffic effectively.
+          </p>
+          <p>
+            A keyword with $0.40 CPC like "dog enrichment activities" is pure information-seeking.
+            You can get traffic, but monetizing with affiliate links is harder. Display ads are
+            a better fit here.
+          </p>
+
+          <div class="bar-list" style="margin-top:16px">
+            <div class="bar-row">
+              <div class="bar-label">dog anxiety medication</div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%;background:#10b981"></div></div>
+              <div class="bar-val" style="color:#059669">$4.70</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">dog separation anxiety treatment</div>
+              <div class="bar-track"><div class="bar-fill" style="width:79%;background:#10b981"></div></div>
+              <div class="bar-val" style="color:#059669">$3.70</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">best calming treats for dogs</div>
+              <div class="bar-track"><div class="bar-fill" style="width:61%;background:#10b981"></div></div>
+              <div class="bar-val" style="color:#059669">$2.85</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">how to calm an anxious dog</div>
+              <div class="bar-track"><div class="bar-fill" style="width:30%;background:#94a3b8"></div></div>
+              <div class="bar-val" style="color:var(--muted)">$1.40</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">dog enrichment activities</div>
+              <div class="bar-track"><div class="bar-fill" style="width:10%;background:#94a3b8"></div></div>
+              <div class="bar-val" style="color:var(--muted)">$0.95</div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="intent-row">
-        <span class="intent-badge" style="background:#8b5cf6">Navigational</span>
-        <div class="intent-content">
-          <h4>They're looking for a specific brand or site</h4>
-          <p>Often looking for a specific brand ("Chewy dog anxiety") or going to a specific page. Hard to capture unless you are that brand. Usually worth deprioritizing.</p>
-          <div class="kw-examples">
-            <span>kong dog toy</span>
-            <span>thundershirt for dogs</span>
-            <span>petco enrichment toys</span>
+
+      <hr class="section-divider">
+
+      <!-- ─── COMPETITION ─── -->
+      <div id="competition" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#fffbeb">⚔️</div>
+          Competition
+        </div>
+
+        <div class="card">
+          <div class="card-title">What Competition means <span class="badge">Google Ads metric</span></div>
+          <p>
+            Competition in Google Keyword Planner measures <strong>how many advertisers are
+            bidding on this keyword in paid search</strong>. It is scored Low / Medium / High.
+          </p>
+          <p>
+            <strong>This is NOT the same as how hard it is to rank organically.</strong>
+            That's KD (next section). A keyword can be Low in GKP but have tough organic competition
+            from big editorial sites.
+          </p>
+
+          <div class="comp-scale" style="margin-top:16px">
+            <div class="comp-seg" style="background:#059669">Low <span style="opacity:0.7;font-weight:400">(0–0.3)</span></div>
+            <div class="comp-seg" style="background:#d97706">Medium <span style="opacity:0.7;font-weight:400">(0.3–0.7)</span></div>
+            <div class="comp-seg" style="background:#dc2626">High <span style="opacity:0.7;font-weight:400">(0.7–1.0)</span></div>
+          </div>
+
+          <table class="data-table" style="margin-top:16px">
+            <thead>
+              <tr><th>Level</th><th>What it means</th><th>Your move</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#059669">Low</strong></td>
+                <td>Few advertisers competing. Often newer or niche topics.</td>
+                <td>Green light — easier space to enter.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#d97706">Medium</strong></td>
+                <td>Established advertiser interest. Some competition but not saturated.</td>
+                <td>Proceed with good content quality.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#dc2626">High</strong></td>
+                <td>Big brands spending heavily. Usually high-commercial keywords.</td>
+                <td>Expect tough organic competition too. Approach carefully.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <!-- ─── KD ─── -->
+      <div id="kd" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#fef2f2">🏔️</div>
+          KD — Keyword Difficulty
+        </div>
+
+        <div class="card">
+          <div class="card-title">Organic ranking difficulty (0–100)</div>
+          <p>
+            KD estimates how hard it is to appear on Google's first page for a keyword
+            in organic (non-ad) results. It's calculated from the backlink profiles of
+            the pages currently ranking #1–10. More authority required = higher KD.
+          </p>
+
+          <div class="kd-track" style="margin-top:16px">
+            <div class="kd-needle" style="left:22%"></div>
+          </div>
+          <div class="kd-labels">
+            <span style="color:#059669">0 — Anyone can rank</span>
+            <span>50 — Need authority</span>
+            <span style="color:#dc2626">100 — Wikipedia-level</span>
+          </div>
+
+          <table class="data-table" style="margin-top:16px">
+            <thead>
+              <tr><th>KD Range</th><th>Difficulty</th><th>Who can rank</th><th>Timeline</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#059669">0–29</strong></td>
+                <td>Easy</td>
+                <td>New sites with a well-written article</td>
+                <td>1–4 months</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#d97706">30–59</strong></td>
+                <td>Moderate</td>
+                <td>Sites with 6–12 months of consistent publishing</td>
+                <td>4–12 months</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#dc2626">60–100</strong></td>
+                <td>Hard</td>
+                <td>Established sites with thousands of backlinks</td>
+                <td>1–3 years or never</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout purple">
+          <div class="callout-icon">🔧</div>
+          <div class="callout-body">
+            <strong>KD availability</strong>
+            <p>KD is not in Google Keyword Planner. It comes from SEO tools that analyze backlink data. In Keyword Hunter, it's available in API mode (DataForSEO). In CSV mode, it shows as "—" — but Volume + Competition still give you 80% of the signal you need to make a good decision.</p>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="callout">
-      <strong>Strategy tip:</strong>
-      For a new content site, <strong>Informational + Commercial</strong> keywords are your sweet spot.
-      Informational builds traffic and authority. Commercial converts that traffic into revenue.
-      Transactional is hard to compete in without a real product page or e-commerce setup.
-    </div>
-  </div>
+      <hr class="section-divider">
 
-  <hr class="divider">
-
-  <!-- ─── 6. OPPORTUNITY SCORE ─── -->
-  <div class="metric-section" id="opportunity">
-    <div class="metric-header">
-      <div class="metric-icon" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25)">⚡</div>
-      <div class="metric-title-group">
-        <h2>Opportunity Score</h2>
-        <div class="metric-subtitle">One number that combines Volume + CPC + Competition + KD</div>
-      </div>
-    </div>
-
-    <p>
-      Instead of juggling four metrics at once, an opportunity score collapses them into one number.
-      Higher = better opportunity. Keyword Hunter uses this formula (fully transparent, unlike Semrush's black box):
-    </p>
-
-    <div class="score-formula">
-      <div class="line">
-        <span class="pts">0–40 pts</span>
-        <span class="desc">Search Volume <span class="comment">— log scale: 100k/mo = 40 pts, 1k/mo ≈ 24 pts, 100/mo ≈ 16 pts</span></span>
-      </div>
-      <div class="line">
-        <span class="pts">0–30 pts</span>
-        <span class="desc">CPC value <span class="comment">— $20 CPC = max 30 pts (high CPC = monetizable)</span></span>
-      </div>
-      <div class="line">
-        <span class="pts">0–15 pts</span>
-        <span class="desc">Low Competition <span class="comment">— inverse: Low = 15 pts, High = 0 pts</span></span>
-      </div>
-      <div class="line">
-        <span class="pts">0–15 pts</span>
-        <span class="desc">Low KD <span class="comment">— inverse: KD 0 = 15 pts, KD 100 = 0 pts</span></span>
-      </div>
-      <div class="line total">
-        <span class="pts">= 100</span>
-        <span class="desc" style="color:var(--text);font-weight:600">Total Opportunity Score</span>
-      </div>
-    </div>
-
-    <div class="example-block">
-      <div class="example-label">Two keywords, same volume — very different opportunity</div>
-      <table class="sample-table">
-        <thead>
-          <tr><th>Keyword</th><th>Volume</th><th>CPC</th><th>Competition</th><th>Score</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="font-weight:600;color:var(--text)">dog enrichment toys</td>
-            <td>14,800</td>
-            <td style="color:#10b981">$1.50</td>
-            <td style="color:#10b981">Low</td>
-            <td style="color:#10b981;font-weight:700;font-size:15px">55.9 ✓</td>
-          </tr>
-          <tr>
-            <td style="color:var(--muted)">dog anxiety medication</td>
-            <td>4,400</td>
-            <td style="color:#10b981">$4.70</td>
-            <td style="color:#ef4444">High</td>
-            <td style="color:#f59e0b;font-weight:700;font-size:15px">43.1</td>
-          </tr>
-        </tbody>
-      </table>
-      <p style="font-size:13px;color:var(--muted);margin-top:10px;margin-bottom:0">
-        "Dog enrichment toys" wins despite lower CPC because Low competition gives it 15 extra points.
-        "Dog anxiety medication" has higher CPC but High competition kills the score.
-      </p>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- ─── 7. TIERS ─── -->
-  <div class="metric-section" id="tiers">
-    <div class="metric-header">
-      <div class="metric-icon" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25)">🏆</div>
-      <div class="metric-title-group">
-        <h2>Tiers — your priority list</h2>
-        <div class="metric-subtitle">How to decide which keywords to target first</div>
-      </div>
-    </div>
-
-    <p>
-      Keyword Hunter groups keywords into three tiers based on opportunity score.
-      Think of them as your content roadmap:
-    </p>
-
-    <table class="tier-table">
-      <thead>
-        <tr>
-          <th>Tier</th>
-          <th>Score</th>
-          <th>What it means</th>
-          <th>What to do</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="tier-badge tier-1-badge">Tier 1</span></td>
-          <td style="color:#10b981;font-weight:700">55+</td>
-          <td style="color:var(--body)">High volume, monetizable, beatable competition. Rare — treasure these.</td>
-          <td style="color:var(--body)">Write these first. Put your best effort here.</td>
-        </tr>
-        <tr>
-          <td><span class="tier-badge tier-2-badge">Tier 2</span></td>
-          <td style="color:#f59e0b;font-weight:700">35–54</td>
-          <td style="color:var(--body)">Good opportunity, moderate trade-offs. The bulk of your content calendar.</td>
-          <td style="color:var(--body)">Plan a content series. Cluster related Tier 2 keywords together.</td>
-        </tr>
-        <tr>
-          <td><span class="tier-badge tier-3-badge">Tier 3</span></td>
-          <td style="color:var(--muted);font-weight:700">0–34</td>
-          <td style="color:var(--body)">Low volume, high competition, or poor monetization. Low return.</td>
-          <td style="color:var(--body)">Ignore for now. Revisit when your site has more authority.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="callout callout-blue">
-      <strong>Reality check for new sites:</strong>
-      Even Tier 1 keywords can take 3–6 months to rank for. SEO is a slow game.
-      The goal is to pick the right 10–20 keywords to write about in the next 90 days —
-      not to rank for everything at once. Start with Tier 1, build momentum, then expand.
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- ─── 8. DECISION FLOW ─── -->
-  <div class="metric-section" id="workflow">
-    <div class="metric-header">
-      <div class="metric-icon" style="background:rgba(129,140,248,0.12);border:1px solid rgba(129,140,248,0.25)">🗺️</div>
-      <div class="metric-title-group">
-        <h2>The decision flow</h2>
-        <div class="metric-subtitle">How to actually pick keywords from a list</div>
-      </div>
-    </div>
-
-    <p>
-      When you open a keyword report with 40–100 keywords, here's the exact order to think through them:
-    </p>
-
-    <ul class="checklist">
-      <li><strong>Step 1 — Filter to Tier 1 first.</strong> If there are any, these are your anchors. Write these before anything else.</li>
-      <li><strong>Step 2 — Check intent.</strong> For each Tier 1 keyword: is it Informational or Commercial? That determines what you write (guide vs. roundup review).</li>
-      <li><strong>Step 3 — Check volume reality.</strong> Anything under 500/month on a new site is too small to prioritize. Be ruthless.</li>
-      <li><strong>Step 4 — Move to Tier 2.</strong> Sort by opportunity score descending. Pick the top 5–10 Tier 2 keywords that you can realistically create good content about.</li>
-      <li><strong>Step 5 — Cluster by topic.</strong> Group related keywords. One long, thorough article can rank for 5–10 related keywords at once if you cover the topic well.</li>
-      <li><strong>Step 6 — Ignore Tier 3.</strong> For now. Seriously. Focus is everything.</li>
-    </ul>
-
-    <div class="example-block">
-      <div class="example-label">90-day content plan from pet mental health report</div>
-      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
-        <div style="display:flex;gap:12px;align-items:flex-start">
-          <span style="background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;flex-shrink:0;margin-top:2px">Month 1</span>
-          <span style="color:var(--body)">"Dog Enrichment Toys: 15 Best Options for Anxious Dogs" — targets <em>dog enrichment toys</em> (14,800/mo, Low comp) + <em>dog enrichment</em> (18,100/mo) + <em>best toys for anxious dogs</em> (880/mo)</span>
+      <!-- ─── INTENT ─── -->
+      <div id="intent" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#f5f3ff">🧠</div>
+          Search Intent
         </div>
-        <div style="display:flex;gap:12px;align-items:flex-start">
-          <span style="background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;flex-shrink:0;margin-top:2px">Month 1</span>
-          <span style="color:var(--body)">"Dog Anxiety Symptoms: How to Tell If Your Dog Is Stressed" — targets <em>dog anxiety symptoms</em> (12,100/mo, Low comp, Informational)</span>
+
+        <div class="card">
+          <div class="card-title">What does the searcher actually want?</div>
+          <p>
+            Two keywords can have the same volume but require completely different content.
+            Writing the wrong type for an intent is one of the most common SEO mistakes —
+            Google ranks content by how well it satisfies the searcher's actual need.
+          </p>
         </div>
-        <div style="display:flex;gap:12px;align-items:flex-start">
-          <span style="background:#dbeafe;color:#1e40af;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;flex-shrink:0;margin-top:2px">Month 2</span>
-          <span style="color:var(--body)">"Dog Separation Anxiety: Causes, Symptoms, and Treatment" — targets <em>dog separation anxiety</em> (22,200/mo) + <em>dog separation anxiety treatment</em> (5,400/mo)</span>
+
+        <div class="intent-list">
+          <div class="intent-row">
+            <span class="intent-badge" style="background:#dbeafe;color:#1e40af">Informational</span>
+            <div class="intent-body">
+              <h4>They want to learn something</h4>
+              <p>Write a guide, article, or explainer. Don't lead with a sales pitch — they're in research mode. Monetize with display ads or newsletter capture.</p>
+              <div class="kw-chips">
+                <span class="kw-chip">how to calm an anxious dog</span>
+                <span class="kw-chip">dog anxiety symptoms</span>
+                <span class="kw-chip">can dogs get depressed</span>
+              </div>
+            </div>
+          </div>
+          <div class="intent-row">
+            <span class="intent-badge" style="background:#fef3c7;color:#92400e">Commercial</span>
+            <div class="intent-body">
+              <h4>They're comparing options before buying</h4>
+              <p>Write a "best of" roundup or comparison review. Affiliate links convert extremely well here — the person is 80% decided, just needs a nudge.</p>
+              <div class="kw-chips">
+                <span class="kw-chip">best calming treats for dogs</span>
+                <span class="kw-chip">dog anxiety vest review</span>
+                <span class="kw-chip">thundershirt vs medication</span>
+              </div>
+            </div>
+          </div>
+          <div class="intent-row">
+            <span class="intent-badge" style="background:#d1fae5;color:#065f46">Transactional</span>
+            <div class="intent-body">
+              <h4>They're ready to buy right now</h4>
+              <p>Product or checkout pages. Highest conversion, but also highest competition. Hard for content sites without an e-commerce backend.</p>
+              <div class="kw-chips">
+                <span class="kw-chip">buy dog enrichment toys</span>
+                <span class="kw-chip">dog enrichment subscription box</span>
+              </div>
+            </div>
+          </div>
+          <div class="intent-row">
+            <span class="intent-badge" style="background:#ede9fe;color:#5b21b6">Navigational</span>
+            <div class="intent-body">
+              <h4>They're looking for a specific brand or site</h4>
+              <p>Hard to capture unless you are that brand. Deprioritize unless the keyword is your own brand name.</p>
+              <div class="kw-chips">
+                <span class="kw-chip">kong dog toy</span>
+                <span class="kw-chip">thundershirt for dogs</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div style="display:flex;gap:12px;align-items:flex-start">
-          <span style="background:#dbeafe;color:#1e40af;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;flex-shrink:0;margin-top:2px">Month 2</span>
-          <span style="color:var(--body)">"Best Calming Treats for Dogs (2026 Review)" — targets <em>best calming treats for dogs</em> (3,600/mo, $2.85 CPC, Commercial — affiliate goldmine)</span>
-        </div>
-        <div style="display:flex;gap:12px;align-items:flex-start">
-          <span style="background:#dbeafe;color:#1e40af;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;flex-shrink:0;margin-top:2px">Month 3</span>
-          <span style="color:var(--body)">"How to Mentally Stimulate a Dog at Home (30 Easy Ideas)" — targets <em>how to mentally stimulate a dog</em> (1,600/mo) + <em>dog enrichment activities</em> (2,400/mo) + <em>dog boredom signs</em> (5,400/mo)</span>
+
+        <div class="callout">
+          <div class="callout-icon">✅</div>
+          <div class="callout-body">
+            <strong>Strategy for new content sites</strong>
+            <p>Focus on Informational + Commercial. Informational builds traffic and topical authority. Commercial converts that traffic into affiliate revenue. Ignore Transactional until you have real e-commerce infrastructure.</p>
+          </div>
         </div>
       </div>
-    </div>
 
-    <p>
-      Five articles. Three months. Each one targets a cluster of related keywords.
-      That's the entire SEO content strategy for a new pet niche site — built in
-      one keyword research session, for $0.
-    </p>
-  </div>
+      <hr class="section-divider">
 
-  <hr class="divider">
+      <!-- ─── OPPORTUNITY SCORE ─── -->
+      <div id="opportunity" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#f0fdf4">⚡</div>
+          Opportunity Score
+        </div>
 
-  <!-- SUMMARY -->
-  <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 32px;margin-bottom:40px">
-    <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px">Quick reference</div>
-    <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">
-      <div style="display:flex;gap:12px"><span style="width:120px;color:var(--text);font-weight:600;flex-shrink:0">Volume</span><span style="color:var(--muted)">How many monthly searches. Target 500–10,000 for a new site.</span></div>
-      <div style="display:flex;gap:12px"><span style="width:120px;color:var(--text);font-weight:600;flex-shrink:0">CPC</span><span style="color:var(--muted)">What advertisers pay. High CPC = money in this topic = monetizable content.</span></div>
-      <div style="display:flex;gap:12px"><span style="width:120px;color:var(--text);font-weight:600;flex-shrink:0">Competition</span><span style="color:var(--muted)">Advertiser saturation. Low = easier space to enter. (Not the same as KD.)</span></div>
-      <div style="display:flex;gap:12px"><span style="width:120px;color:var(--text);font-weight:600;flex-shrink:0">KD</span><span style="color:var(--muted)">How hard to rank organically. Under 30 = realistic for new sites.</span></div>
-      <div style="display:flex;gap:12px"><span style="width:120px;color:var(--text);font-weight:600;flex-shrink:0">Intent</span><span style="color:var(--muted)">What content to write: Informational = guide, Commercial = roundup, Transactional = product page.</span></div>
-      <div style="display:flex;gap:12px"><span style="width:120px;color:var(--text);font-weight:600;flex-shrink:0">Opportunity</span><span style="color:var(--muted)">The combined score. Focus on 55+ first, then 35–54.</span></div>
-    </div>
-  </div>
+        <div class="card">
+          <div class="card-title">One number combining all four metrics</div>
+          <p>
+            Instead of mentally juggling Volume + CPC + Competition + KD simultaneously,
+            the Opportunity Score collapses them into a single 0–100 ranking.
+            Unlike Semrush's black-box "Keyword Difficulty," this formula is fully transparent:
+          </p>
 
-  <div class="article-footer">
-    <p>
-      <a href="keyword-hunter-landing.html">← Back to Keyword Hunter</a> ·
-      <a href="tutorial.html">How to get free data →</a> ·
-      <a href="reports/pet_mental_health_enrichment_20260603.html">See live demo report →</a>
-    </p>
-  </div>
+          <div class="formula-block" style="margin-top:16px">
+            <div class="formula-row">
+              <span class="formula-pts">0–40 pts</span>
+              <span class="formula-desc">Search Volume <span class="formula-comment">— log scale: 100k/mo = 40, 10k/mo ≈ 32, 1k/mo ≈ 24</span></span>
+            </div>
+            <div class="formula-row">
+              <span class="formula-pts">0–30 pts</span>
+              <span class="formula-desc">CPC value <span class="formula-comment">— $20 CPC = max 30 pts (commercial intent signal)</span></span>
+            </div>
+            <div class="formula-row">
+              <span class="formula-pts">0–15 pts</span>
+              <span class="formula-desc">Low Competition <span class="formula-comment">— inverse: Low = 15 pts, High = 0 pts</span></span>
+            </div>
+            <div class="formula-row">
+              <span class="formula-pts">0–15 pts</span>
+              <span class="formula-desc">Low KD <span class="formula-comment">— inverse: KD 0 = 15 pts, KD 100 = 0 pts</span></span>
+            </div>
+            <div class="formula-row formula-total">
+              <span class="formula-pts">= 100</span>
+              <span class="formula-desc formula-total">Opportunity Score</span>
+            </div>
+          </div>
+        </div>
 
+        <div class="card" style="margin-top:12px">
+          <div class="card-title">Same volume, very different opportunity</div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Keyword</th><th>Volume</th><th>CPC</th><th>Competition</th><th>Score</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>dog enrichment toys</strong></td>
+                <td>14,800</td>
+                <td style="color:#059669">$1.50</td>
+                <td style="color:#059669">Low</td>
+                <td><strong style="color:#059669">55.9</strong></td>
+              </tr>
+              <tr>
+                <td style="color:var(--muted)">dog anxiety medication</td>
+                <td style="color:var(--muted)">4,400</td>
+                <td style="color:#059669">$4.70</td>
+                <td style="color:#dc2626">High</td>
+                <td style="color:#d97706;font-weight:700">43.1</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px">
+            "Dog enrichment toys" wins despite lower CPC because Low competition adds 15 pts.
+            "Dog anxiety medication" has higher CPC but High competition zeroes out those points.
+          </p>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <!-- ─── TIERS ─── -->
+      <div id="tiers" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#fffbeb">🏆</div>
+          Priority Tiers
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Tier</th><th>Score</th><th>What it means</th><th>What to do</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tier t1">Tier 1</span></td>
+                <td><strong style="color:#059669">55+</strong></td>
+                <td>High volume, monetizable, beatable competition. Rare — treasure these.</td>
+                <td>Write these first. Put your best effort here.</td>
+              </tr>
+              <tr>
+                <td><span class="tier t2">Tier 2</span></td>
+                <td><strong style="color:#2563eb">35–54</strong></td>
+                <td>Good opportunity with trade-offs. The bulk of your content calendar.</td>
+                <td>Cluster related Tier 2 keywords into one thorough article.</td>
+              </tr>
+              <tr>
+                <td><span class="tier t3">Tier 3</span></td>
+                <td style="color:var(--muted)">0–34</td>
+                <td>Low volume, tough competition, or weak monetization.</td>
+                <td>Ignore for now. Revisit when your site has more authority.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <div class="callout-icon">ℹ️</div>
+          <div class="callout-body">
+            <strong>New site reality check</strong>
+            <p>Even Tier 1 keywords take 3–6 months to rank. SEO compounds over time — publish consistently and the results stack. Pick your top 10 keywords for the next 90 days, not 100 for the year.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <!-- ─── DECISION FLOW ─── -->
+      <div id="decision" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#eff6ff">🗺️</div>
+          Decision Flow
+        </div>
+
+        <div class="card">
+          <div class="card-title">How to pick keywords from a list</div>
+          <ul class="checklist">
+            <li><strong>Filter to Tier 1 first.</strong> These are your anchors. Write these before anything else.</li>
+            <li><strong>Check intent for each Tier 1.</strong> Informational → write a guide. Commercial → write a roundup review.</li>
+            <li><strong>Cut anything under 500/mo.</strong> On a new site, tiny volumes aren't worth the effort yet.</li>
+            <li><strong>Move to Tier 2.</strong> Sort by opportunity score. Pick top 5–10 you can create genuinely good content about.</li>
+            <li><strong>Cluster related keywords.</strong> One thorough article can rank for 5–10 related keywords simultaneously.</li>
+            <li><strong>Ignore Tier 3.</strong> Focus is the competitive advantage of a one-person site.</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <!-- ─── 90-DAY PLAN ─── -->
+      <div id="plan" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#f0fdf4">📅</div>
+          90-Day Content Plan Example
+        </div>
+
+        <div class="card">
+          <div class="card-title">Pet Mental Health niche — built from one keyword report</div>
+
+          <div class="plan-row">
+            <div class="plan-month" style="color:#059669">Month 1</div>
+            <div class="plan-body">
+              <strong>"Dog Enrichment Toys: 15 Best Options for Anxious Dogs"</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">Commercial intent · Affiliate roundup · High monetization</div>
+              <div class="plan-kws">
+                <span class="plan-kw">dog enrichment toys (14,800)</span>
+                <span class="plan-kw">dog enrichment (18,100)</span>
+                <span class="plan-kw">best toys for anxious dogs (880)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="plan-row">
+            <div class="plan-month" style="color:#059669">Month 1</div>
+            <div class="plan-body">
+              <strong>"Dog Anxiety Symptoms: How to Tell If Your Dog Is Stressed"</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">Informational intent · Traffic builder · Display ads</div>
+              <div class="plan-kws">
+                <span class="plan-kw">dog anxiety symptoms (12,100)</span>
+                <span class="plan-kw">signs of anxiety in dogs (2,900)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="plan-row">
+            <div class="plan-month" style="color:#2563eb">Month 2</div>
+            <div class="plan-body">
+              <strong>"Dog Separation Anxiety: Causes, Symptoms & Treatment"</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">Informational + Commercial · High volume cluster</div>
+              <div class="plan-kws">
+                <span class="plan-kw">dog separation anxiety (22,200)</span>
+                <span class="plan-kw">dog separation anxiety treatment (5,400)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="plan-row">
+            <div class="plan-month" style="color:#2563eb">Month 2</div>
+            <div class="plan-body">
+              <strong>"Best Calming Treats for Dogs (2026 Review)"</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">Commercial intent · $2.85 CPC · Affiliate goldmine</div>
+              <div class="plan-kws">
+                <span class="plan-kw">best calming treats for dogs (3,600)</span>
+                <span class="plan-kw">dog calming supplements (2,900)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="plan-row">
+            <div class="plan-month" style="color:var(--muted)">Month 3</div>
+            <div class="plan-body">
+              <strong>"30 Dog Enrichment Ideas to Beat Boredom at Home"</strong>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">Informational · Multi-keyword cluster · Evergreen</div>
+              <div class="plan-kws">
+                <span class="plan-kw">how to mentally stimulate a dog (1,600)</span>
+                <span class="plan-kw">dog enrichment activities (2,400)</span>
+                <span class="plan-kw">dog boredom signs (5,400)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <!-- ─── QUICK REF ─── -->
+      <div id="quickref" class="anchor">
+        <div class="section-heading">
+          <div class="section-icon" style="background:#f8fafc">📋</div>
+          Quick Reference
+        </div>
+
+        <div class="quick-ref">
+          <div class="qr-row">
+            <div class="qr-key">Volume</div>
+            <div class="qr-val">Monthly searches. Target <strong>500–10,000</strong> for a new site. Higher = more competition.</div>
+          </div>
+          <div class="qr-row">
+            <div class="qr-key">CPC</div>
+            <div class="qr-val">What advertisers pay per click. High CPC = money in this niche. Use for monetization decisions.</div>
+          </div>
+          <div class="qr-row">
+            <div class="qr-key">Competition</div>
+            <div class="qr-val">Advertiser saturation in paid search. <strong>Not</strong> the same as organic ranking difficulty (KD).</div>
+          </div>
+          <div class="qr-row">
+            <div class="qr-key">KD</div>
+            <div class="qr-val">Organic ranking difficulty (0–100). <strong>Under 30</strong> = realistic for new sites.</div>
+          </div>
+          <div class="qr-row">
+            <div class="qr-key">Intent</div>
+            <div class="qr-val">Informational = guide. Commercial = roundup. Transactional = product page. Match content to intent.</div>
+          </div>
+          <div class="qr-row">
+            <div class="qr-key">Opportunity</div>
+            <div class="qr-val">Composite score. <strong>55+ = Tier 1</strong>, 35–54 = Tier 2, below = deprioritize.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
 </div>
+
+<script>
+  function setActive(el) {
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Auto-highlight sidebar item on scroll
+  const sections = document.querySelectorAll('.anchor');
+  const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
 </body>
 </html>
