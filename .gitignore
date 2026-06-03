@@ -1,24 +1,14 @@
-# System directories (tracked elsewhere)
-.agent/
-.runs/
-.uploads/
-.thumbnails/
-.chat_history/
-.project/
-.patches/
-.versions/
-
-# Build artifacts
+.DS_Store
 __pycache__/
 *.pyc
 *.pyo
-node_modules/
-.venv/
-venv/
-
-# OS / temp
-.DS_Store
-*.swp
-*.tmp
-*~
-.ipynb_checkpoints/
+.env
+.agent/
+.roster/
+.platform/
+.runs/
+.plans/
+.chunks/
+.references/
+dashboard.html
+keyword-hunter-package/
